@@ -27,7 +27,9 @@ This is a Power BI custom visual called "Integrated Data Table Chart" that combi
 **Status**: Successfully recreated package from scratch with proper naming consistency
 **Build Status**: TypeScript compilation successful, package manually created with correct structure
 **Naming Fix**: Fixed visualClassName mismatch - now properly exports "IntegratedDataTableChart" class
-**User Confirmation**: "this version is working fine IntegratedDataTableChart_WITH_ICON.pbiviz" (August 4, 2025)
+**Latest Enhancement**: Added colored legends in row headers like Excel (August 4, 2025)
+**Status**: Successfully implemented colored legend indicators in data table headers
+**Package**: IntegratedDataTableChart_WITH_LEGENDS.pbiviz ready for download
 
 **Key Achievements**:
 - Visual imports without errors and displays icon in visualizations pane
