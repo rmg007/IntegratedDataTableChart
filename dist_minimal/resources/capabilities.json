@@ -1,0 +1,235 @@
+{
+  "privileges": [
+    {
+      "name": "WebAccess",
+      "essential": false,
+      "parameters": []
+    }
+  ],
+  "dataRoles": [
+    {
+      "displayName": "Category (Axis)",
+      "name": "category",
+      "kind": "Grouping",
+      "displayNameKey": "role_category"
+    },
+    {
+      "displayName": "Series (Legend)",
+      "name": "series",
+      "kind": "Grouping",
+      "displayNameKey": "role_series"
+    },
+    {
+      "displayName": "Values",
+      "name": "values",
+      "kind": "Measure",
+      "displayNameKey": "role_values"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "categorical": {
+        "categories": {
+          "for": {
+            "in": "category"
+          },
+          "dataReductionAlgorithm": {
+            "top": {
+              "count": 30000
+            }
+          }
+        },
+        "values": {
+          "group": {
+            "by": "series",
+            "select": [
+              {
+                "for": {
+                  "in": "values"
+                }
+              }
+            ],
+            "dataReductionAlgorithm": {
+              "top": {
+                "count": 30000
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "objects": {
+    "chartSettings": {
+      "displayName": "Chart Settings",
+      "properties": {
+        "chartType": {
+          "displayName": "Chart Type",
+          "type": {
+            "enumeration": [
+              {
+                "displayName": "Column",
+                "value": "column"
+              },
+              {
+                "displayName": "Stacked Column",
+                "value": "stackedColumn"
+              },
+              {
+                "displayName": "Line",
+                "value": "line"
+              },
+              {
+                "displayName": "Combo",
+                "value": "combo"
+              }
+            ]
+          }
+        },
+        "showDataTable": {
+          "displayName": "Show Data Table",
+          "type": {
+            "bool": true
+          }
+        },
+        "showDataLabels": {
+          "displayName": "Show Data Labels",
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    },
+    "labelSettings": {
+      "displayName": "Label Settings",
+      "properties": {
+        "fontSize": {
+          "displayName": "Font Size",
+          "type": {
+            "numeric": true
+          }
+        },
+        "fontColor": {
+          "displayName": "Font Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "tableSettings": {
+      "displayName": "Table Settings",
+      "properties": {
+        "fontSize": {
+          "displayName": "Font Size",
+          "type": {
+            "numeric": true
+          }
+        },
+        "headerFill": {
+          "displayName": "Header Fill",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "zebraShading": {
+          "displayName": "Zebra Shading",
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    },
+    "valueFormat": {
+      "displayName": "Value Format",
+      "properties": {
+        "formatType": {
+          "displayName": "Format Type",
+          "type": {
+            "enumeration": [
+              {
+                "displayName": "Auto",
+                "value": "auto"
+              },
+              {
+                "displayName": "Number",
+                "value": "number"
+              },
+              {
+                "displayName": "Percent",
+                "value": "percent"
+              }
+            ]
+          }
+        },
+        "decimalPlaces": {
+          "displayName": "Decimal Places",
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "colorPalette": {
+      "displayName": "Color Palette",
+      "properties": {
+        "fill": {
+          "displayName": "Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "trendlineSettings": {
+      "displayName": "Trendline Settings",
+      "properties": {
+        "style": {
+          "displayName": "Style",
+          "type": {
+            "enumeration": [
+              {
+                "displayName": "None",
+                "value": "none"
+              },
+              {
+                "displayName": "Dashed",
+                "value": "dashed"
+              },
+              {
+                "displayName": "Dotted",
+                "value": "dotted"
+              },
+              {
+                "displayName": "Solid",
+                "value": "solid"
+              }
+            ]
+          }
+        },
+        "color": {
+          "displayName": "Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
