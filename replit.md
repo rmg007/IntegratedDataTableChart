@@ -4,12 +4,12 @@ This is a Power BI custom visual called "Integrated Data Table Chart" that combi
 
 ## Version 1.1.0 - Enterprise Edition (Latest Update: August 4, 2025)
 
-**BREAKTHROUGH: Successfully created working Power BI package that imports into Power BI Desktop**
-- Fixed critical JavaScript format issue (ES6 modules → Power BI global namespace pattern)
-- Package now uses API version 4.7.0 for maximum compatibility with June 2025+ Power BI builds
-- Manual packaging approach bypassed pbiviz CLI issues
-- Created simplified visual.js with proper `powerbi.visuals` namespace structure
-- Ready for production deployment and testing
+**BREAKTHROUGH: Discovered correct Power BI package structure from working samples**
+- Analyzed working .pbiviz files from Power BI community to understand exact format
+- Key discovery: Power BI packages use package.json at root + resources/[guid].pbiviz.json structure  
+- The pbiviz.json file contains embedded JavaScript code in "content.js" field, not separate visual.js
+- Created IntegratedDataTableChart_final.pbiviz with correct structure matching working samples
+- Package uses API version 4.7.0 and proper plugin registration for Power BI compatibility
 
 The visual now includes enterprise-grade features including TypeScript enums for type safety, RTL (right-to-left) language support, theme-aware color palettes, scoped CSS styling, comprehensive error handling with translucent overlays, and export snapshot testing for data integrity verification.
 
