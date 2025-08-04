@@ -99,6 +99,31 @@ FiscalYear | Quarter | Value
 - **Values field**: Numeric measures to display
 - **Null handling**: Visual converts null values to 0 automatically
 
+## Issue: No Formatting Options in Power BI Format Pane
+
+### Root Cause
+Formatting options aren't appearing because they're not properly embedded in the .pbiviz package structure.
+
+### Solution
+The working package must include complete capabilities with formatting objects embedded in the pbiviz.json file:
+
+1. **Complete capabilities**: All "objects" must be in pbiviz.json (chartSettings, tableSettings, etc.)
+2. **Proper structure**: package.json + resources/[name].pbiviz.json with embedded JavaScript and capabilities
+3. **GUID consistency**: Same GUID in package.json visual section and pbiviz.json
+4. **Resource references**: Correct resourceId and sourceType: 5 structure
+
+### Expected Formatting Options
+When working correctly, you should see these sections in Power BI's Format pane:
+- **Chart Settings**: Chart Type, Show Data Table, Show Data Labels
+- **Label Settings**: Font Size, Font Color
+- **Table Settings**: Font Size, Header Fill, Zebra Shading  
+- **Value Format**: Format Type, Decimal Places
+- **Color Palette**: Color customization
+- **Trendline Settings**: Style and Color options
+
+### Fix Applied
+Created IntegratedDataTableChart_WITH_FORMATTING.pbiviz with complete embedded capabilities and formatting options.
+
 ## Development Best Practices
 - Start with working samples, not empty projects
 - Test package imports immediately

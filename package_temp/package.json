@@ -1,15 +1,29 @@
 {
-  "name": "integrated-data-table-chart",
   "version": "1.1.0",
-  "description": "Enterprise chart with integrated data table",
-  "main": "src/visual.ts",
-  "dependencies": {
-    "powerbi-visuals-api": "^5.9.0",
-    "d3": "^7.8.5"
+  "author": {
+    "name": "IntegratedDataTableChart",
+    "email": "support@example.com"
   },
-  "devDependencies": {
-    "powerbi-visuals-tools": "^5.9.0",
-    "@types/d3": "^7.4.0",
-    "typescript": "^5.0.0"
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/IntegratedDataTableChart.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "name": "IntegratedDataTableChart",
+    "displayName": "Integrated Data Table Chart",
+    "guid": "IntegratedDataTableChartGUID123456789",
+    "visualClassName": "Visual",
+    "version": "1.1.0",
+    "description": "Interactive charts with perfectly aligned data tables",
+    "supportUrl": "https://community.powerbi.com",
+    "gitHubUrl": ""
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
   }
 }
