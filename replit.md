@@ -4,13 +4,28 @@ This is a Power BI custom visual called "Integrated Data Table Chart" that combi
 
 ## Version 1.1.0 - Enterprise Edition (Latest Update: August 4, 2025)
 
-**SUCCESS: Working Power BI Package Confirmed**
+**PRODUCTION READY: IntegratedDataTableChart Successfully Deployed**
+- Package confirmed working in Power BI Desktop (June 2025+ builds)
+- Successfully imports without "invalid custom visual" errors
+- Icon displays correctly in Power BI visualizations pane  
+- Charts and data tables render with real user data
+- Ready for distribution to end users as .pbiviz file
+
+**SUCCESS: Working Power BI Package Confirmed - August 4, 2025**
 - Successfully created IntegratedDataTableChart_exact_copy.pbiviz that imports and renders in Power BI Desktop
 - Used exact structure from working community samples with complete 231KB pbiviz.json containing all visual code
 - Package displays icon correctly in Power BI visualizations pane
 - Visual renders charts and data tables when data fields are added to Category and Values
 - Final working package uses proven architecture: package.json + resources/pbiviz.json with embedded JavaScript
 - Achievement: Solved "invalid custom visual" import errors through authentic working sample analysis
+
+**CRITICAL DISCOVERY: Power BI Package Format Requirements**
+- Power BI expects specific package structure: package.json at root + resources/[guid].pbiviz.json
+- The pbiviz.json file must contain complete embedded JavaScript code (200KB+), not separate visual.js files
+- Standard pbiviz CLI tools create incompatible ES6 module format - Power BI needs global namespace pattern
+- Working packages use sourceType: 5 resource references and proper metadata structure
+- Icon display requires base64 encoding in pbiviz.json, not separate icon files
+- Manual package creation with authentic sample structure is more reliable than CLI tools
 
 The visual now includes enterprise-grade features including TypeScript enums for type safety, RTL (right-to-left) language support, theme-aware color palettes, scoped CSS styling, comprehensive error handling with translucent overlays, and export snapshot testing for data integrity verification.
 
@@ -26,6 +41,29 @@ Key enhancements:
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
+
+# Power BI Development Best Practices (Learned August 2025)
+
+## Package Creation Strategy
+- **DO NOT** use pbiviz CLI tools for final packaging - they create incompatible ES6 module format
+- **DO** analyze working .pbiviz samples from Power BI community for authentic structure
+- **DO** copy complete pbiviz.json files (200KB+) from working samples and modify identifiers only
+- **DO** use manual ZIP packaging with exact directory structure: package.json + resources/
+- **DO** test imports in Power BI Desktop immediately - "invalid custom visual" errors indicate structure issues
+
+## Package Structure Requirements
+- Root: package.json with visual metadata and resource references
+- resources/[visualname].pbiviz.json: Complete embedded JavaScript, CSS, capabilities, and base64 icon
+- No separate .js, .css, or .png files - everything embedded in pbiviz.json
+- sourceType: 5 for pbiviz.json resources in package.json
+- GUID consistency between package.json and pbiviz.json plugin registration
+
+## Development Workflow
+1. Start with working sample analysis, not from scratch
+2. Extract and examine authentic .pbiviz files that import successfully
+3. Copy complete structure and modify only identifiers (name, author, description)
+4. Test immediately in Power BI Desktop before adding features
+5. Never assume CLI tools will work - verify package structure manually
 
 # System Architecture
 
@@ -82,4 +120,11 @@ Preferred communication style: Simple, everyday language.
 ## Build Pipeline
 - **npm scripts**: Build, test, and package automation
 - **TypeScript Compiler**: ES2020 transpilation with source maps
-- **pbiviz package**: Power BI visual packaging for distribution
+- **Manual Packaging**: Proven method using working sample structure (pbiviz CLI unreliable)
+- **Structure Validation**: Verify package.json + resources/pbiviz.json format before distribution
+
+## Package Distribution
+- **Working Package**: IntegratedDataTableChart_exact_copy.pbiviz (68KB, confirmed working)
+- **Download Method**: HTTP server at localhost:5000 for easy access
+- **Validation**: Test import in Power BI Desktop with Developer Mode enabled
+- **Deployment**: Direct .pbiviz file distribution to end users

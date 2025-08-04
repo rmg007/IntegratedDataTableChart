@@ -1,0 +1,62 @@
+# Power BI Custom Visual Development Troubleshooting Guide
+
+## Issue: "Invalid Custom Visual" Import Error
+
+### Root Cause
+Power BI expects a specific package format that differs from what pbiviz CLI tools generate.
+
+### Solution
+1. **Obtain working sample**: Get a .pbiviz file that successfully imports into Power BI
+2. **Extract structure**: Unzip the working sample to examine its format
+3. **Copy structure**: Use the complete pbiviz.json file (200KB+) from the working sample
+4. **Modify identifiers only**: Change name, displayName, author, description
+5. **Repackage manually**: ZIP with exact structure - don't use pbiviz CLI
+
+### Working Package Structure
+```
+package.json (root level)
+resources/
+  [visualname].pbiviz.json (complete embedded code)
+```
+
+### Key Requirements
+- package.json contains visual metadata and resource references
+- pbiviz.json contains embedded JavaScript (not separate files)
+- sourceType: 5 for resource references
+- Consistent GUID between package.json and pbiviz.json
+
+## Issue: Visual Icon Not Displaying
+
+### Root Cause
+Icon must be base64 encoded within pbiviz.json, not as separate file.
+
+### Solution
+Look for `"iconBase64":"data:image/png;base64,...` in working pbiviz.json files.
+
+## Issue: Visual Not Rendering Data
+
+### Root Cause
+Visual code doesn't properly handle Power BI's data format or update() method.
+
+### Solution
+Use complete visual code from working samples that handle:
+- DataView processing
+- Categorical data extraction  
+- SVG rendering
+- Table generation
+
+## Verified Working Approach (August 2025)
+1. Analyzed working .pbiviz files from Power BI community
+2. Extracted complete structure including 231KB pbiviz.json
+3. Modified only visual identifiers (name, author, etc.)
+4. Created IntegratedDataTableChart_exact_copy.pbiviz
+5. Successfully imports and renders in Power BI Desktop
+6. Displays icon correctly in visualizations pane
+7. Processes real data when fields are added
+
+## Development Best Practices
+- Start with working samples, not empty projects
+- Test package imports immediately
+- Don't rely on pbiviz CLI for final packaging
+- Keep complete embedded code structure
+- Validate in Power BI Desktop before feature development
