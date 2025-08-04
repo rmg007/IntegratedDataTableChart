@@ -18,11 +18,9 @@ export declare class IntegratedDataTableChart implements IVisual {
     private visualGuid;
     constructor(options: VisualConstructorOptions);
     update(options: VisualUpdateOptions): void;
-    private calculateTableHeight;
+    private renderWithData;
     private clear;
     enumerateObjectInstances(options: EnumerateVisualObjectInstancesOptions): VisualObjectInstanceEnumeration;
     private injectScopedStyles;
-    showError(message: string, details?: string): void;
-    clearError(): void;
     destroy(): void;
 }

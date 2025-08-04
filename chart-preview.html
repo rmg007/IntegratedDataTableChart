@@ -3,514 +3,435 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Integrated Data Table Chart - Preview</title>
+    <title>IntegratedDataTableChart Preview</title>
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: "Segoe UI", Arial, sans-serif;
             margin: 0;
             padding: 20px;
-            background: #f3f2f1;
+            background: #f5f5f5;
         }
-        
         .container {
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto;
             background: white;
-            border: 1px solid #d1d1d1;
-            border-radius: 2px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            padding: 0;
-        }
-        
-        .title {
-            text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-            font-size: 24px;
-            font-weight: 600;
-        }
-        
-        .chart-container {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .chart {
-            border: 1px solid #e1e5e9;
-            border-radius: 6px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             padding: 20px;
-            background: white;
         }
-        
-        .chart-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #333;
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
         }
-        
-        .data-table {
+        .idtc-visual-container {
+            width: 100%;
+            height: 600px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            position: relative;
+            background: #ffffff;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+        }
+        .idtc-chart-container {
+            width: 100%;
+            height: 60%;
+            overflow: hidden;
+            border-bottom: 1px solid #e0e0e0;
+            background: #ffffff;
+        }
+        .idtc-table-container {
+            width: 100%;
+            height: 40%;
+            overflow: auto;
+            background: #ffffff;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .idtc-data-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
-            font-size: 14px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 12px;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
         }
-        
-        .data-table th {
-            background: #f8f8f8;
-            border: 1px solid #d1d1d1;
+        .idtc-data-table th {
+            background-color: #f8f9fa;
+            color: #333333;
+            font-weight: bold;
             padding: 8px 12px;
+            border-bottom: 2px solid #e0e0e0;
+            border-right: 1px solid #e0e0e0;
             text-align: left;
-            font-weight: 600;
-            color: #323130;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
-        
-        .data-table td {
-            border: 1px solid #d1d1d1;
-            padding: 8px 12px;
-            color: #323130;
-            font-size: 12px;
-            background: white;
+        .idtc-data-table td {
+            padding: 6px 12px;
+            border-bottom: 1px solid #e0e0e0;
+            border-right: 1px solid #e0e0e0;
+            text-align: left;
         }
-        
-        .data-table tr:nth-child(even) td {
-            background: #f9f9f9;
+        .idtc-category-cell {
+            font-weight: 500;
+            background-color: #fafafa;
         }
-        
-        .data-table tr:hover td {
-            background: #deecf9;
+        .idtc-value-cell {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
         }
-        
-        .chart-area {
-            margin: 20px 0;
-        }
-        
-        .axis {
-            font-size: 12px;
-        }
-        
-        .axis text {
-            fill: #666;
-        }
-        
-        .axis path,
-        .axis line {
-            fill: none;
-            stroke: #666;
-            shape-rendering: crispEdges;
-        }
-        
-        .bar {
-            transition: opacity 0.3s;
-        }
-        
-        .bar:hover {
-            opacity: 0.8;
-        }
-        
-        .line {
-            fill: none;
-            stroke-width: 3;
-        }
-        
-        .line-point {
-            r: 4;
-            transition: r 0.3s;
-        }
-        
-        .line-point:hover {
-            r: 6;
-        }
-        
-        .tooltip {
-            position: absolute;
-            background: rgba(0,0,0,0.8);
-            color: white;
-            padding: 8px 12px;
-            border-radius: 4px;
-            font-size: 12px;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-        
-        .legend {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 15px;
-            font-size: 14px;
-        }
-        
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .legend-color {
-            width: 16px;
-            height: 16px;
+        .idtc-color-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 8px;
             border-radius: 2px;
+            vertical-align: middle;
         }
-        
+        .idtc-row-even {
+            background-color: #ffffff;
+        }
+        .idtc-row-odd {
+            background-color: #f8f9fa;
+        }
+        .idtc-data-table tbody tr:hover {
+            background-color: #e3f2fd !important;
+        }
         .controls {
-            display: flex;
-            gap: 15px;
             margin-bottom: 20px;
-            align-items: center;
-        }
-        
-        .control-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        select, button {
-            padding: 8px 12px;
-            border: 1px solid #ccc;
+            padding: 15px;
+            background: #f8f9fa;
             border-radius: 4px;
-            background: white;
-            font-size: 14px;
         }
-        
-        button {
-            background: #0078d4;
-            color: white;
-            cursor: pointer;
-            border: none;
+        .control-group {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 10px;
         }
-        
-        button:hover {
-            background: #106ebe;
+        .control-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .control-group select, .control-group input {
+            padding: 4px 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1 class="title">Integrated Data Table Chart - Live Preview</h1>
+        <div class="header">
+            <h1>IntegratedDataTableChart - Power BI Custom Visual</h1>
+            <p>Interactive preview showing chart and data table functionality</p>
+        </div>
         
         <div class="controls">
             <div class="control-group">
-                <label>Chart Type:</label>
+                <label for="chartType">Chart Type:</label>
                 <select id="chartType">
-                    <option value="column">Column Chart</option>
-                    <option value="stackedColumn">Stacked Column</option>
-                    <option value="line">Line Chart</option>
-                    <option value="combo">Combo Chart</option>
+                    <option value="Column">Column Chart</option>
+                    <option value="Line">Line Chart</option>
+                    <option value="StackedColumn">Stacked Column</option>
+                    <option value="Combo">Combo Chart</option>
                 </select>
             </div>
+            
             <div class="control-group">
-                <label>Show Data Table:</label>
+                <label for="showTable">Show Data Table:</label>
                 <input type="checkbox" id="showTable" checked>
             </div>
-            <button onclick="updateChart()">Update Chart</button>
-        </div>
-        
-        <div class="chart-container">
-            <div class="chart">
-                <div class="chart-title">Chart Visualization</div>
-                <div class="chart-area">
-                    <svg id="chart-svg" width="800" height="400"></svg>
-                </div>
-                <div class="legend" id="legend"></div>
+            
+            <div class="control-group">
+                <label for="showLabels">Show Data Labels:</label>
+                <input type="checkbox" id="showLabels">
+            </div>
+            
+            <div class="control-group">
+                <label for="trendline">Trendline:</label>
+                <select id="trendline">
+                    <option value="none">None</option>
+                    <option value="solid">Solid</option>
+                    <option value="dashed">Dashed</option>
+                    <option value="dot">Dotted</option>
+                </select>
             </div>
         </div>
         
-        <div id="data-table-container" style="display: block;">
-            <h3>Integrated Data Table</h3>
-            <table class="data-table" id="data-table">
-                <thead id="table-head"></thead>
-                <tbody id="table-body"></tbody>
-            </table>
+        <div class="idtc-visual-container">
+            <div class="idtc-chart-container" id="chart-container">
+                <!-- Chart will be rendered here -->
+            </div>
+            <div class="idtc-table-container" id="table-container">
+                <!-- Data table will be rendered here -->
+            </div>
         </div>
     </div>
-    
-    <div class="tooltip" id="tooltip"></div>
 
     <script>
-        // Sample data similar to what Power BI would provide
-        const sampleData = [
-            { category: "2021", series1: 45000, series2: 38000, series3: 42000 },
-            { category: "2022", series1: 52000, series2: 41000, series3: 48000 },
-            { category: "2023", series1: 48000, series2: 45000, series3: 51000 },
-            { category: "2024", series1: 55000, series2: 49000, series3: 53000 },
-            { category: "2025", series1: 61000, series2: 52000, series3: 58000 }
-        ];
-        
-        const colors = ["#118DFF", "#12239E", "#E66C37"];
-        const seriesNames = ["Revenue", "Costs", "Profit"];
-        
-        let currentChartType = "column";
-        
-        function createChart() {
-            const svg = d3.select("#chart-svg");
-            svg.selectAll("*").remove();
+        // Sample data matching your original request
+        const sampleData = {
+            categories: ["Q1 2023", "Q2 2023", "Q3 2023", "Q4 2023"],
+            series: [
+                {
+                    name: "Permits Issued",
+                    values: [659, 712, 634, 587],
+                    color: "#1f77b4"
+                },
+                {
+                    name: "Permits Approved",
+                    values: [623, 678, 601, 559],
+                    color: "#ff7f0e"
+                }
+            ]
+        };
+
+        console.log("IntegratedDataTableChart Preview Loaded");
+        console.log("Sample Data:", sampleData);
+
+        // Chart rendering function
+        function renderChart(data, chartType, showLabels, trendline) {
+            const container = d3.select("#chart-container");
+            container.selectAll("*").remove();
             
-            const margin = { top: 20, right: 30, bottom: 50, left: 60 };
-            const width = 800 - margin.left - margin.right;
-            const height = 400 - margin.top - margin.bottom;
-            
+            const margin = {top: 20, right: 30, bottom: 40, left: 50};
+            const width = container.node().clientWidth - margin.left - margin.right;
+            const height = container.node().clientHeight - margin.top - margin.bottom;
+
+            const svg = container.append("svg")
+                .attr("width", width + margin.left + margin.right)
+                .attr("height", height + margin.top + margin.bottom);
+                
             const g = svg.append("g")
                 .attr("transform", `translate(${margin.left},${margin.top})`);
-            
-            // Scales
+
             const xScale = d3.scaleBand()
-                .domain(sampleData.map(d => d.category))
+                .domain(data.categories)
                 .range([0, width])
                 .padding(0.1);
-            
-            const maxValue = d3.max(sampleData, d => 
-                currentChartType === "stackedColumn" ? 
-                d.series1 + d.series2 + d.series3 : 
-                Math.max(d.series1, d.series2, d.series3)
-            );
-            
+
+            const maxValue = d3.max(data.series, series => d3.max(series.values));
             const yScale = d3.scaleLinear()
                 .domain([0, maxValue * 1.1])
                 .range([height, 0]);
-            
-            // Axes
+
+            // Add axes
             g.append("g")
-                .attr("class", "axis")
                 .attr("transform", `translate(0,${height})`)
                 .call(d3.axisBottom(xScale));
-            
+
             g.append("g")
-                .attr("class", "axis")
-                .call(d3.axisLeft(yScale).tickFormat(d3.format(".0s")));
-            
-            // Create charts based on type
-            if (currentChartType === "column") {
-                createColumnChart(g, xScale, yScale, width, height);
-            } else if (currentChartType === "stackedColumn") {
-                createStackedColumnChart(g, xScale, yScale, width, height);
-            } else if (currentChartType === "line") {
-                createLineChart(g, xScale, yScale, width, height);
-            } else if (currentChartType === "combo") {
-                createComboChart(g, xScale, yScale, width, height);
+                .call(d3.axisLeft(yScale));
+
+            if (chartType === "Column" || chartType === "Combo") {
+                // Column chart
+                const seriesWidth = xScale.bandwidth() / data.series.length;
+                
+                data.series.forEach((series, seriesIndex) => {
+                    g.selectAll(`.bar-series-${seriesIndex}`)
+                        .data(series.values)
+                        .enter()
+                        .append("rect")
+                        .attr("class", `bar-series-${seriesIndex}`)
+                        .attr("x", (d, i) => xScale(data.categories[i]) + seriesIndex * seriesWidth)
+                        .attr("y", d => yScale(d))
+                        .attr("width", seriesWidth * 0.9)
+                        .attr("height", d => height - yScale(d))
+                        .attr("fill", series.color);
+
+                    if (showLabels) {
+                        g.selectAll(`.label-series-${seriesIndex}`)
+                            .data(series.values)
+                            .enter()
+                            .append("text")
+                            .attr("class", `label-series-${seriesIndex}`)
+                            .attr("x", (d, i) => xScale(data.categories[i]) + seriesIndex * seriesWidth + seriesWidth / 2)
+                            .attr("y", d => yScale(d) - 5)
+                            .attr("text-anchor", "middle")
+                            .attr("font-size", "11px")
+                            .attr("fill", "#333")
+                            .text(d => d.toLocaleString());
+                    }
+                });
             }
-            
-            // Update legend
-            updateLegend();
-            
-            // Update data table
-            updateDataTable();
-        }
-        
-        function createColumnChart(g, xScale, yScale, width, height) {
-            const subgroups = ["series1", "series2", "series3"];
-            const xSubgroup = d3.scaleBand()
-                .domain(subgroups)
-                .range([0, xScale.bandwidth()])
-                .padding(0.05);
-            
-            const bars = g.selectAll(".bar-group")
-                .data(sampleData)
-                .enter().append("g")
-                .attr("class", "bar-group")
-                .attr("transform", d => `translate(${xScale(d.category)},0)`);
-            
-            bars.selectAll("rect")
-                .data(d => subgroups.map(key => ({ key, value: d[key], category: d.category })))
-                .enter().append("rect")
-                .attr("class", "bar")
-                .attr("x", d => xSubgroup(d.key))
-                .attr("y", d => yScale(d.value))
-                .attr("width", xSubgroup.bandwidth())
-                .attr("height", d => height - yScale(d.value))
-                .attr("fill", (d, i) => colors[i])
-                .on("mouseover", showTooltip)
-                .on("mouseout", hideTooltip);
-        }
-        
-        function createStackedColumnChart(g, xScale, yScale, width, height) {
-            const stack = d3.stack()
-                .keys(["series1", "series2", "series3"]);
-            
-            const stackedData = stack(sampleData);
-            
-            g.selectAll(".stack")
-                .data(stackedData)
-                .enter().append("g")
-                .attr("class", "stack")
-                .attr("fill", (d, i) => colors[i])
-                .selectAll("rect")
-                .data(d => d)
-                .enter().append("rect")
-                .attr("class", "bar")
-                .attr("x", d => xScale(d.data.category))
-                .attr("y", d => yScale(d[1]))
-                .attr("height", d => yScale(d[0]) - yScale(d[1]))
-                .attr("width", xScale.bandwidth())
-                .on("mouseover", showTooltip)
-                .on("mouseout", hideTooltip);
-        }
-        
-        function createLineChart(g, xScale, yScale, width, height) {
-            const line = d3.line()
-                .x(d => xScale(d.category) + xScale.bandwidth() / 2)
-                .y(d => yScale(d.value))
-                .curve(d3.curveMonotoneX);
-            
-            const series = ["series1", "series2", "series3"];
-            
-            series.forEach((seriesKey, i) => {
-                const lineData = sampleData.map(d => ({ category: d.category, value: d[seriesKey] }));
+
+            if (chartType === "Line" || (chartType === "Combo" && data.series.length > 1)) {
+                // Line chart (for combo, use second series)
+                const lineData = chartType === "Combo" ? [data.series[1]] : data.series;
                 
+                const line = d3.line()
+                    .x((d, i) => xScale(data.categories[i]) + xScale.bandwidth() / 2)
+                    .y(d => yScale(d))
+                    .curve(d3.curveLinear);
+
+                lineData.forEach((series, seriesIndex) => {
+                    const actualIndex = chartType === "Combo" ? 1 : seriesIndex;
+                    
+                    g.append("path")
+                        .datum(series.values)
+                        .attr("fill", "none")
+                        .attr("stroke", series.color)
+                        .attr("stroke-width", 2)
+                        .attr("d", line);
+
+                    g.selectAll(`.point-series-${actualIndex}`)
+                        .data(series.values)
+                        .enter()
+                        .append("circle")
+                        .attr("class", `point-series-${actualIndex}`)
+                        .attr("cx", (d, i) => xScale(data.categories[i]) + xScale.bandwidth() / 2)
+                        .attr("cy", d => yScale(d))
+                        .attr("r", 4)
+                        .attr("fill", series.color);
+                });
+            }
+
+            // Add trendline if requested
+            if (trendline !== "none" && data.series.length > 0) {
+                const series = data.series[0];
+                const points = series.values.map((value, index) => [index, value]);
+                
+                // Simple linear regression
+                const n = points.length;
+                const sumX = points.reduce((sum, point) => sum + point[0], 0);
+                const sumY = points.reduce((sum, point) => sum + point[1], 0);
+                const sumXY = points.reduce((sum, point) => sum + point[0] * point[1], 0);
+                const sumXX = points.reduce((sum, point) => sum + point[0] * point[0], 0);
+
+                const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+                const intercept = (sumY - slope * sumX) / n;
+
+                const trendPoints = [
+                    [0, intercept],
+                    [data.categories.length - 1, slope * (data.categories.length - 1) + intercept]
+                ];
+
+                const trendLine = d3.line()
+                    .x(d => xScale(data.categories[d[0]]) + xScale.bandwidth() / 2)
+                    .y(d => yScale(d[1]));
+
+                let strokeDasharray = "none";
+                if (trendline === "dashed") strokeDasharray = "5,5";
+                if (trendline === "dot") strokeDasharray = "2,2";
+
                 g.append("path")
-                    .datum(lineData)
-                    .attr("class", "line")
-                    .attr("stroke", colors[i])
-                    .attr("d", line);
-                
-                g.selectAll(`.point-${i}`)
-                    .data(lineData)
-                    .enter().append("circle")
-                    .attr("class", `line-point point-${i}`)
-                    .attr("cx", d => xScale(d.category) + xScale.bandwidth() / 2)
-                    .attr("cy", d => yScale(d.value))
-                    .attr("fill", colors[i])
-                    .on("mouseover", showTooltip)
-                    .on("mouseout", hideTooltip);
-            });
+                    .datum(trendPoints)
+                    .attr("fill", "none")
+                    .attr("stroke", "#888")
+                    .attr("stroke-width", 2)
+                    .attr("stroke-dasharray", strokeDasharray)
+                    .attr("opacity", 0.7)
+                    .attr("d", trendLine);
+            }
         }
-        
-        function createComboChart(g, xScale, yScale, width, height) {
-            // Bars for first two series
-            const subgroups = ["series1", "series2"];
-            const xSubgroup = d3.scaleBand()
-                .domain(subgroups)
-                .range([0, xScale.bandwidth()])
-                .padding(0.05);
+
+        // Data table rendering function
+        function renderTable(data, show) {
+            const container = document.getElementById("table-container");
+            container.innerHTML = "";
             
-            const bars = g.selectAll(".bar-group")
-                .data(sampleData)
-                .enter().append("g")
-                .attr("class", "bar-group")
-                .attr("transform", d => `translate(${xScale(d.category)},0)`);
-            
-            bars.selectAll("rect")
-                .data(d => subgroups.map(key => ({ key, value: d[key], category: d.category })))
-                .enter().append("rect")
-                .attr("class", "bar")
-                .attr("x", d => xSubgroup(d.key))
-                .attr("y", d => yScale(d.value))
-                .attr("width", xSubgroup.bandwidth())
-                .attr("height", d => height - yScale(d.value))
-                .attr("fill", (d, i) => colors[i])
-                .on("mouseover", showTooltip)
-                .on("mouseout", hideTooltip);
-            
-            // Line for third series
-            const line = d3.line()
-                .x(d => xScale(d.category) + xScale.bandwidth() / 2)
-                .y(d => yScale(d.series3))
-                .curve(d3.curveMonotoneX);
-            
-            g.append("path")
-                .datum(sampleData)
-                .attr("class", "line")
-                .attr("stroke", colors[2])
-                .attr("stroke-width", 3)
-                .attr("fill", "none")
-                .attr("d", line);
-            
-            g.selectAll(".line-point-combo")
-                .data(sampleData)
-                .enter().append("circle")
-                .attr("class", "line-point line-point-combo")
-                .attr("cx", d => xScale(d.category) + xScale.bandwidth() / 2)
-                .attr("cy", d => yScale(d.series3))
-                .attr("fill", colors[2])
-                .on("mouseover", showTooltip)
-                .on("mouseout", hideTooltip);
-        }
-        
-        function showTooltip(event, d) {
-            const tooltip = d3.select("#tooltip");
-            const value = d.value || d[1] - d[0] || d.series3;
-            
-            tooltip.style("opacity", 1)
-                .html(`Value: ${d3.format(",.0f")(value)}`)
-                .style("left", (event.pageX + 10) + "px")
-                .style("top", (event.pageY - 10) + "px");
-        }
-        
-        function hideTooltip() {
-            d3.select("#tooltip").style("opacity", 0);
-        }
-        
-        function updateLegend() {
-            const legend = d3.select("#legend");
-            legend.selectAll("*").remove();
-            
-            seriesNames.forEach((name, i) => {
-                const item = legend.append("div")
-                    .attr("class", "legend-item");
-                
-                item.append("div")
-                    .attr("class", "legend-color")
-                    .style("background-color", colors[i]);
-                
-                item.append("span")
-                    .text(name);
-            });
-        }
-        
-        function updateDataTable() {
-            const showTable = document.getElementById("showTable").checked;
-            const tableContainer = document.getElementById("data-table-container");
-            
-            if (!showTable) {
-                tableContainer.style.display = "none";
+            if (!show) {
+                container.style.display = "none";
                 return;
             }
             
-            tableContainer.style.display = "block";
+            container.style.display = "block";
             
-            // Create table header
-            const tableHead = d3.select("#table-head");
-            tableHead.selectAll("*").remove();
+            const table = document.createElement("table");
+            table.className = "idtc-data-table";
             
-            const headerRow = tableHead.append("tr");
-            headerRow.append("th").text("Year");
-            seriesNames.forEach(name => {
-                headerRow.append("th").text(name);
+            // Create header
+            const thead = document.createElement("thead");
+            const headerRow = document.createElement("tr");
+            
+            const categoryHeader = document.createElement("th");
+            categoryHeader.textContent = "Category";
+            categoryHeader.className = "idtc-category-header";
+            headerRow.appendChild(categoryHeader);
+            
+            data.series.forEach(series => {
+                const seriesHeader = document.createElement("th");
+                seriesHeader.className = "idtc-series-header";
+                
+                const colorIndicator = document.createElement("span");
+                colorIndicator.className = "idtc-color-indicator";
+                colorIndicator.style.backgroundColor = series.color;
+                
+                seriesHeader.appendChild(colorIndicator);
+                seriesHeader.appendChild(document.createTextNode(series.name));
+                headerRow.appendChild(seriesHeader);
             });
-            headerRow.append("th").text("Total");
             
-            // Create table body
-            const tableBody = d3.select("#table-body");
-            tableBody.selectAll("*").remove();
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
             
-            sampleData.forEach(d => {
-                const row = tableBody.append("tr");
-                row.append("td").text(d.category);
-                row.append("td").text(d3.format(",.0f")(d.series1));
-                row.append("td").text(d3.format(",.0f")(d.series2));
-                row.append("td").text(d3.format(",.0f")(d.series3));
-                row.append("td")
-                    .text(d3.format(",.0f")(d.series1 + d.series2 + d.series3))
-                    .style("font-weight", "600");
+            // Create body
+            const tbody = document.createElement("tbody");
+            
+            data.categories.forEach((category, categoryIndex) => {
+                const row = document.createElement("tr");
+                row.className = categoryIndex % 2 === 0 ? "idtc-row-even" : "idtc-row-odd";
+                
+                const categoryCell = document.createElement("td");
+                categoryCell.textContent = category;
+                categoryCell.className = "idtc-category-cell";
+                row.appendChild(categoryCell);
+                
+                data.series.forEach((series, seriesIndex) => {
+                    const valueCell = document.createElement("td");
+                    valueCell.textContent = series.values[categoryIndex].toLocaleString();
+                    valueCell.className = "idtc-value-cell";
+                    
+                    if (seriesIndex === 0) {
+                        valueCell.style.borderLeft = `3px solid ${series.color}`;
+                    }
+                    
+                    row.appendChild(valueCell);
+                });
+                
+                tbody.appendChild(row);
             });
+            
+            table.appendChild(tbody);
+            container.appendChild(table);
         }
-        
-        function updateChart() {
-            currentChartType = document.getElementById("chartType").value;
-            createChart();
+
+        // Initial render
+        function updateVisual() {
+            const chartType = document.getElementById("chartType").value;
+            const showTable = document.getElementById("showTable").checked;
+            const showLabels = document.getElementById("showLabels").checked;
+            const trendline = document.getElementById("trendline").value;
+            
+            renderChart(sampleData, chartType, showLabels, trendline);
+            renderTable(sampleData, showTable);
+            
+            // Adjust container heights based on table visibility
+            const chartContainer = document.querySelector(".idtc-chart-container");
+            const tableContainer = document.querySelector(".idtc-table-container");
+            
+            if (showTable) {
+                chartContainer.style.height = "60%";
+                tableContainer.style.height = "40%";
+            } else {
+                chartContainer.style.height = "100%";
+                tableContainer.style.height = "0%";
+            }
         }
+
+        // Event listeners
+        document.getElementById("chartType").addEventListener("change", updateVisual);
+        document.getElementById("showTable").addEventListener("change", updateVisual);
+        document.getElementById("showLabels").addEventListener("change", updateVisual);
+        document.getElementById("trendline").addEventListener("change", updateVisual);
+
+        // Initial render
+        updateVisual();
         
-        // Initialize chart
-        document.addEventListener("DOMContentLoaded", function() {
-            createChart();
+        // Handle window resize
+        window.addEventListener("resize", () => {
+            setTimeout(updateVisual, 100);
         });
     </script>
 </body>
