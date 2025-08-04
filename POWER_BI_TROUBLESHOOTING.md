@@ -53,6 +53,13 @@ Use complete visual code from working samples that handle:
 5. Successfully imports and renders in Power BI Desktop
 6. Displays icon correctly in visualizations pane
 7. Processes real data when fields are added
+8. **VALIDATED**: Successfully processed building permit data with 5 categories and 10 years of data
+
+## Real Data Validation
+- Data format: Category-based with multiple years (2017-2026)
+- Categories: Permit value ranges (>10M, 0-10K, 100K-1M, 10K-100K, 1M-10M)
+- Values: Annual permit counts per category
+- Result: Charts and tables render correctly with authentic permit data
 
 ## Development Best Practices
 - Start with working samples, not empty projects
