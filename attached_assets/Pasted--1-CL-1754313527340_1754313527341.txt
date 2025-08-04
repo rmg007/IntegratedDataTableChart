@@ -1,0 +1,64 @@
+################################################################################
+# 1 ─────────── CLEAN AND PIN THE TOOLCHAIN
+################################################################################
+# Remove any stray global installs that may be fighting each other
+npm uninstall -g powerbi-visuals-tools || true
+
+# Install a known-good release that targets API 4.7 (last fully compatible build)
+npm install -g powerbi-visuals-tools@5.3.0          # ← DON’T change this
+
+# Verify
+pbiviz --version   # should print 5.3.0
+node   --version   # v16 or v18 is safest for this CLI
+
+################################################################################
+# 2 ─────────── REGENERATE ALL API FILES INSIDE THE PROJECT
+################################################################################
+cd IntegratedDataTableChart          # <-- your project root
+
+# Force-sync every schema and definition file to API 4.7
+pbiviz update 4.7.0
+
+# Open pbiviz.json and make sure it now shows:
+#   "apiVersion": "4.7.0",
+#   "id": "integratedDataTableChart",
+#   "author": { "name": "City of Berkeley", "email": "planningfiscal@berkeleyca.gov" },
+#   "description": "Chart with integrated data table"
+
+################################################################################
+# 3 ─────────── CLEAN, PACKAGE, AND VALIDATE
+################################################################################
+rm -rf dist
+pbiviz package                       # builds dist/IntegratedDataTableChart.pbiviz
+
+# Run a structural check BEFORE you try to import
+pbiviz validate dist/IntegratedDataTableChart.pbiviz
+
+# Expected console line:
+#   Visual validation finished with 0 errors
+
+# Optional: security audit (skips if CLI < 6)
+pbiviz package --certification-audit || true
+
+################################################################################
+# 4 ─────────── QUICK SELF-INSPECTION
+################################################################################
+unzip -l dist/IntegratedDataTableChart.pbiviz | head
+
+# You must see these top-level entries (no extra nesting!):
+#   pbiviz.json
+#   resources/
+#       script/  style/  capabilities.json
+
+################################################################################
+# 5 ─────────── IMPORT CHECKLIST FOR POWER BI DESKTOP
+################################################################################
+echo "
+1. Use the July 2025 (or newer) build of Power BI Desktop.
+2. File » Options » Report settings » check ‘Develop a visual’.
+3. More visuals » Import a visual from a file » pick the new pbiviz.
+4. If Desktop still rejects it, send the validate output + unzip listing back for review.
+"
+################################################################################
+# End of script
+################################################################################
