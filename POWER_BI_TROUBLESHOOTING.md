@@ -149,6 +149,28 @@ Created IntegratedDataTableChart_COMPATIBLE.pbiviz using:
 3. Clear error messages for troubleshooting
 4. Compatible with corporate Power BI environments
 
+## Issue: Visual Imports Successfully But No Icon Shows in Visualizations Pane
+
+### Root Cause
+The pbiviz.json file is missing the `iconBase64` field that Power BI needs to display the visual icon in the visualizations pane.
+
+### Solution
+Added the missing `iconBase64` field with proper base64-encoded PNG icon data to the pbiviz.json file.
+
+### Fix Applied
+Created IntegratedDataTableChart_WITH_ICON.pbiviz with:
+- Proper iconBase64 field embedded in pbiviz.json
+- Base64-encoded PNG icon for visualization pane display
+- All existing functionality preserved
+- Compatible with older Power BI Desktop versions
+
+### Expected Result
+After importing IntegratedDataTableChart_WITH_ICON.pbiviz:
+- Visual icon appears in Power BI visualizations pane
+- Visual can be added to reports by clicking the icon
+- All formatting options remain available
+- Charts and tables render correctly with your data
+
 ## Development Best Practices
 - Start with working samples, not empty projects
 - Test package imports immediately
