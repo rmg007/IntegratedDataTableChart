@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accurate Power BI Visual Preview</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        /* Power BI Visual Styling - Based on actual implementation */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f3f2f1;
+        }
+        
+        .powerbi-visual-container {
+            background: white;
+            border: 1px solid #d1d1d1;
+            border-radius: 2px;
+            padding: 0;
+            margin: 20px auto;
+            max-width: 1000px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .visual-header {
+            background: #fafafa;
+            border-bottom: 1px solid #e1e1e1;
+            padding: 10px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #323130;
+        }
+        
+        .visual-content {
+            padding: 15px;
+        }
+        
+        /* Chart Area - matches Power BI visual canvas */
+        .chart-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .chart-svg {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 11px;
+        }
+        
+        /* Data Table - Power BI style */
+        .data-table-container {
+            border-top: 1px solid #e1e1e1;
+            padding-top: 15px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .data-table th {
+            background: #f8f8f8;
+            border: 1px solid #d1d1d1;
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #323130;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .data-table td {
+            border: 1px solid #d1d1d1;
+            padding: 8px 12px;
+            color: #323130;
+            font-size: 12px;
+            background: white;
+        }
+        
+        .data-table tr:nth-child(even) td {
+            background: #f9f9f9;
+        }
+        
+        .data-table tr:hover td {
+            background: #deecf9;
+        }
+        
+        /* Chart axes - Power BI styling */
+        .axis {
+            font-size: 11px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .axis text {
+            fill: #605e5c;
+        }
+        
+        .axis path,
+        .axis line {
+            fill: none;
+            stroke: #d1d1d1;
+            shape-rendering: crispEdges;
+        }
+        
+        /* Bars with Power BI colors */
+        .bar {
+            transition: opacity 0.2s;
+        }
+        
+        .bar:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data labels */
+        .data-label {
+            font-size: 10px;
+            font-family: 'Segoe UI', sans-serif;
+            fill: #323130;
+            text-anchor: middle;
+        }
+        
+        /* Legend - Power BI style */
+        .legend-container {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: #fafafa;
+            border-radius: 2px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 0 15px;
+            font-size: 12px;
+            color: #323130;
+        }
+        
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            margin-right: 6px;
+            border-radius: 1px;
+        }
+        
+        /* Controls */
+        .controls {
+            background: #f3f2f1;
+            padding: 15px;
+            border-bottom: 1px solid #e1e1e1;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 13px;
+        }
+        
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        select, button {
+            padding: 6px 10px;
+            border: 1px solid #d1d1d1;
+            border-radius: 2px;
+            background: white;
+            font-size: 12px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        button {
+            background: #0078d4;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        
+        button:hover {
+            background: #106ebe;
+        }
+        
+        /* Tooltip - Power BI style */
+        .tooltip {
+            position: absolute;
+            background: rgba(50, 49, 48, 0.9);
+            color: white;
+            padding: 8px 10px;
+            border-radius: 2px;
+            font-size: 11px;
+            font-family: 'Segoe UI', sans-serif;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .comparison-note {
+            background: #fff4ce;
+            border: 1px solid #f9c642;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px;
+            font-size: 13px;
+            color: #323130;
+        }
+        
+        .comparison-note strong {
+            color: #8b4513;
+        }
+    </style>
+</head>
+<body>
+    <div class="comparison-note">
+        <strong>Power BI Visual Comparison:</strong> This preview matches the actual Power BI visual styling including table formatting, colors, and layout. Compare this with your Power BI import to identify differences.
+    </div>
+
+    <div class="powerbi-visual-container">
+        <div class="visual-header">
+            Integrated Data Table Chart
+        </div>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label>Chart Type:</label>
+                <select id="chartType">
+                    <option value="column">Column Chart</option>
+                    <option value="line">Line Chart</option>
+                    <option value="combo">Combo Chart</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Show Data Table:</label>
+                <input type="checkbox" id="showTable" checked>
+            </div>
+            <button onclick="updateChart()">Refresh</button>
+        </div>
+        
+        <div class="visual-content">
+            <div class="chart-container">
+                <svg class="chart-svg" id="chart-svg" width="950" height="300"></svg>
+                <div class="legend-container" id="legend"></div>
+            </div>
+            
+            <div class="data-table-container" id="table-container">
+                <table class="data-table" id="data-table">
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        // Power BI-style color palette
+        const powerBIColors = [
+            '#118DFF', // Power BI Blue
+            '#12239E', // Dark Blue  
+            '#E66C37', // Orange
+            '#6B007B', // Purple
+            '#E044A7', // Pink
+            '#744EC2', // Light Purple
+            '#D9B300', // Gold
+            '#D64550'  // Red
+        ];
+        
+        // Sample data matching Power BI structure
+        const chartData = [
+            { category: "Q1 2023", values: [42000, 38000, 45000] },
+            { category: "Q2 2023", values: [48000, 42000, 51000] },
+            { category: "Q3 2023", values: [45000, 39000, 47000] },
+            { category: "Q4 2023", values: [52000, 46000, 54000] },
+            { category: "Q1 2024", values: [58000, 51000, 61000] }
+        ];
+        
+        const seriesLabels = ["Revenue", "Expenses", "Target"];
+        let currentType = "column";
+        
+        function createChart() {
+            const svg = d3.select("#chart-svg");
+            svg.selectAll("*").remove();
+            
+            const margin = { top: 20, right: 30, bottom: 60, left: 80 };
+            const width = 950 - margin.left - margin.right;
+            const height = 300 - margin.top - margin.bottom;
+            
+            const g = svg.append("g")
+                .attr("transform", `translate(${margin.left},${margin.top})`);
+            
+            // Scales
+            const xScale = d3.scaleBand()
+                .domain(chartData.map(d => d.category))
+                .range([0, width])
+                .padding(0.1);
+            
+            const maxValue = d3.max(chartData, d => d3.max(d.values));
+            const yScale = d3.scaleLinear()
+                .domain([0, maxValue * 1.1])
+                .range([height, 0]);
+            
+            // Axes with Power BI styling
+            g.append("g")
+                .attr("class", "axis")
+                .attr("transform", `translate(0,${height})`)
+                .call(d3.axisBottom(xScale));
+            
+            g.append("g")
+                .attr("class", "axis")
+                .call(d3.axisLeft(yScale).tickFormat(d => `$${d3.format('.0s')(d)}`));
+            
+            if (currentType === "column") {
+                createColumnChart(g, xScale, yScale, height);
+            } else if (currentType === "line") {
+                createLineChart(g, xScale, yScale, height);
+            } else if (currentType === "combo") {
+                createComboChart(g, xScale, yScale, height);
+            }
+            
+            updateLegend();
+            updateDataTable();
+        }
+        
+        function createColumnChart(g, xScale, yScale, height) {
+            const subScale = d3.scaleBand()
+                .domain([0, 1, 2])
+                .range([0, xScale.bandwidth()])
+                .padding(0.05);
+            
+            chartData.forEach(d => {
+                const barGroup = g.append("g")
+                    .attr("transform", `translate(${xScale(d.category)},0)`);
+                
+                d.values.forEach((value, i) => {
+                    barGroup.append("rect")
+                        .attr("class", "bar")
+                        .attr("x", subScale(i))
+                        .attr("y", yScale(value))
+                        .attr("width", subScale.bandwidth())
+                        .attr("height", height - yScale(value))
+                        .attr("fill", powerBIColors[i])
+                        .on("mouseover", (event) => showTooltip(event, value, seriesLabels[i]))
+                        .on("mouseout", hideTooltip);
+                    
+                    // Data labels
+                    barGroup.append("text")
+                        .attr("class", "data-label")
+                        .attr("x", subScale(i) + subScale.bandwidth() / 2)
+                        .attr("y", yScale(value) - 5)
+                        .text(d3.format('$,.0f')(value));
+                });
+            });
+        }
+        
+        function createLineChart(g, xScale, yScale, height) {
+            seriesLabels.forEach((label, seriesIndex) => {
+                const lineData = chartData.map(d => ({
+                    category: d.category,
+                    value: d.values[seriesIndex]
+                }));
+                
+                const line = d3.line()
+                    .x(d => xScale(d.category) + xScale.bandwidth() / 2)
+                    .y(d => yScale(d.value))
+                    .curve(d3.curveMonotoneX);
+                
+                g.append("path")
+                    .datum(lineData)
+                    .attr("fill", "none")
+                    .attr("stroke", powerBIColors[seriesIndex])
+                    .attr("stroke-width", 2)
+                    .attr("d", line);
+                
+                g.selectAll(`.point-${seriesIndex}`)
+                    .data(lineData)
+                    .enter().append("circle")
+                    .attr("class", `point-${seriesIndex}`)
+                    .attr("cx", d => xScale(d.category) + xScale.bandwidth() / 2)
+                    .attr("cy", d => yScale(d.value))
+                    .attr("r", 4)
+                    .attr("fill", powerBIColors[seriesIndex])
+                    .on("mouseover", (event, d) => showTooltip(event, d.value, label))
+                    .on("mouseout", hideTooltip);
+            });
+        }
+        
+        function createComboChart(g, xScale, yScale, height) {
+            // Bars for first two series
+            const subScale = d3.scaleBand()
+                .domain([0, 1])
+                .range([0, xScale.bandwidth() * 0.7])
+                .padding(0.05);
+            
+            chartData.forEach(d => {
+                const barGroup = g.append("g")
+                    .attr("transform", `translate(${xScale(d.category)},0)`);
+                
+                [0, 1].forEach(i => {
+                    barGroup.append("rect")
+                        .attr("class", "bar")
+                        .attr("x", subScale(i))
+                        .attr("y", yScale(d.values[i]))
+                        .attr("width", subScale.bandwidth())
+                        .attr("height", height - yScale(d.values[i]))
+                        .attr("fill", powerBIColors[i])
+                        .on("mouseover", (event) => showTooltip(event, d.values[i], seriesLabels[i]))
+                        .on("mouseout", hideTooltip);
+                });
+            });
+            
+            // Line for third series
+            const lineData = chartData.map(d => ({
+                category: d.category,
+                value: d.values[2]
+            }));
+            
+            const line = d3.line()
+                .x(d => xScale(d.category) + xScale.bandwidth() / 2)
+                .y(d => yScale(d.value))
+                .curve(d3.curveMonotoneX);
+            
+            g.append("path")
+                .datum(lineData)
+                .attr("fill", "none")
+                .attr("stroke", powerBIColors[2])
+                .attr("stroke-width", 3)
+                .attr("d", line);
+            
+            g.selectAll(".line-point")
+                .data(lineData)
+                .enter().append("circle")
+                .attr("class", "line-point")
+                .attr("cx", d => xScale(d.category) + xScale.bandwidth() / 2)
+                .attr("cy", d => yScale(d.value))
+                .attr("r", 4)
+                .attr("fill", powerBIColors[2])
+                .on("mouseover", (event, d) => showTooltip(event, d.value, seriesLabels[2]))
+                .on("mouseout", hideTooltip);
+        }
+        
+        function updateLegend() {
+            const legend = d3.select("#legend");
+            legend.selectAll("*").remove();
+            
+            seriesLabels.forEach((label, i) => {
+                const item = legend.append("div")
+                    .attr("class", "legend-item");
+                
+                item.append("div")
+                    .attr("class", "legend-color")
+                    .style("background-color", powerBIColors[i]);
+                
+                item.append("span").text(label);
+            });
+        }
+        
+        function updateDataTable() {
+            const showTable = document.getElementById("showTable").checked;
+            const container = document.getElementById("table-container");
+            
+            if (!showTable) {
+                container.style.display = "none";
+                return;
+            }
+            
+            container.style.display = "block";
+            
+            // Header
+            const header = d3.select("#table-head");
+            header.selectAll("*").remove();
+            
+            const headerRow = header.append("tr");
+            headerRow.append("th").text("PERIOD");
+            seriesLabels.forEach(label => {
+                headerRow.append("th").text(label.toUpperCase());
+            });
+            headerRow.append("th").text("TOTAL");
+            
+            // Body
+            const body = d3.select("#table-body");
+            body.selectAll("*").remove();
+            
+            chartData.forEach(d => {
+                const row = body.append("tr");
+                row.append("td").text(d.category);
+                d.values.forEach(value => {
+                    row.append("td").text(d3.format('$,.0f')(value));
+                });
+                const total = d.values.reduce((a, b) => a + b, 0);
+                row.append("td")
+                    .text(d3.format('$,.0f')(total))
+                    .style("font-weight", "600");
+            });
+        }
+        
+        function showTooltip(event, value, series) {
+            const tooltip = d3.select("#tooltip");
+            tooltip.style("opacity", 1)
+                .html(`${series}: ${d3.format('$,.0f')(value)}`)
+                .style("left", (event.pageX + 10) + "px")
+                .style("top", (event.pageY - 10) + "px");
+        }
+        
+        function hideTooltip() {
+            d3.select("#tooltip").style("opacity", 0);
+        }
+        
+        function updateChart() {
+            currentType = document.getElementById("chartType").value;
+            createChart();
+        }
+        
+        // Initialize
+        document.addEventListener("DOMContentLoaded", createChart);
+    </script>
+</body>
+</html>
