@@ -36,7 +36,7 @@ export class IntegratedDataTableChart implements IVisual {
         try {
             this.target = options.element;
             this.host = options.host;
-            this.visualGuid = Constants.VISUAL_GUID + '-' + Math.random().toString(36).substr(2, 9);
+            this.visualGuid = Constants.VISUAL_GUID + '-' + Date.now().toString(36);
             
             // Initialize support utilities
             this.colorPalette = new ColorPalette(this.host);
@@ -46,13 +46,22 @@ export class IntegratedDataTableChart implements IVisual {
             // Inject scoped styles
             this.injectScopedStyles();
             
-            // Create main container structure with scoped CSS classes
-            this.target.innerHTML = `
-                <div class="${Constants.CSS_PREFIX}-visual-container" id="${this.visualGuid}">
-                    <div class="${Constants.CSS_PREFIX}-chart-container" id="chart-container"></div>
-                    <div class="${Constants.CSS_PREFIX}-table-container" id="table-container"></div>
-                </div>
-            `;
+            // Create main container structure with scoped CSS classes (secure DOM creation)
+            const mainDiv = document.createElement('div');
+            mainDiv.className = `${Constants.CSS_PREFIX}-visual-container`;
+            mainDiv.id = this.visualGuid;
+            
+            const chartDiv = document.createElement('div');
+            chartDiv.className = `${Constants.CSS_PREFIX}-chart-container`;
+            chartDiv.id = 'chart-container';
+            
+            const tableDiv = document.createElement('div');
+            tableDiv.className = `${Constants.CSS_PREFIX}-table-container`;
+            tableDiv.id = 'table-container';
+            
+            mainDiv.appendChild(chartDiv);
+            mainDiv.appendChild(tableDiv);
+            this.target.appendChild(mainDiv);
             
             const mainContainer = this.target.querySelector(`#${this.visualGuid}`) as HTMLDivElement;
             this.rtlSupport.applyRTLToContainer(mainContainer);
@@ -67,7 +76,11 @@ export class IntegratedDataTableChart implements IVisual {
         } catch (error) {
             console.error('Failed to initialize visual:', error);
             // Fallback error display since errorHandler might not be initialized
-            this.target.innerHTML = `<div style="color: red; padding: 20px;">Failed to initialize visual: ${error instanceof Error ? error.message : String(error)}</div>`;
+            const errorDiv = document.createElement('div');
+            errorDiv.style.color = 'red';
+            errorDiv.style.padding = '20px';
+            errorDiv.textContent = `Failed to initialize visual: ${error instanceof Error ? error.message : String(error)}`;
+            this.target.appendChild(errorDiv);
         }
         
         // Set default settings

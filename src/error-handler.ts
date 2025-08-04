@@ -46,7 +46,7 @@ export class ErrorHandler {
 
         // Error icon
         const errorIcon = document.createElement('div');
-        errorIcon.innerHTML = '⚠️';
+        errorIcon.textContent = '⚠️';
         errorIcon.style.cssText = `
             font-size: 32px;
             margin-bottom: 12px;

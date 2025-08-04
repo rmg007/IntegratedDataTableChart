@@ -22,6 +22,7 @@
     "jest": "^30.0.5",
     "jest-environment-jsdom": "^30.0.5",
     "powerbi-visuals-api": "^5.11.0",
+    "powerbi-visuals-tools": "^6.1.3",
     "powerbi-visuals-utils-dataviewutils": "^6.1.0",
     "prettier": "^3.6.2",
     "rimraf": "^6.0.1",
