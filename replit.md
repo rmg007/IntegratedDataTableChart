@@ -25,7 +25,7 @@ This is a Power BI custom visual called "Integrated Data Table Chart" that combi
 **Final Deliverable**: IntegratedDataTableChart.pbiviz (68KB - restored original working version)
 **Download**: http://localhost:5000/IntegratedDataTableChart.pbiviz
 **Status**: Recreated using exact structure from user-provided working sample
-**GitHub**: All changes pushed to repository including working package
+**GitHub**: https://github.com/rmg007/IntegratedDataTableChart.git - All changes pushed including working package
 
 **Key Achievements**:
 - Visual imports without errors and displays icon in visualizations pane
