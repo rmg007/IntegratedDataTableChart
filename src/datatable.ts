@@ -6,7 +6,9 @@ export class DataTable {
     }
     
     clear(): void {
-        this.container.innerHTML = '';
+        while (this.container.firstChild) {
+            this.container.removeChild(this.container.firstChild);
+        }
     }
     
     destroy(): void {

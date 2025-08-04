@@ -18,7 +18,9 @@ export class Chart {
     }
     
     clear(): void {
-        this.container.innerHTML = '';
+        while (this.container.firstChild) {
+            this.container.removeChild(this.container.firstChild);
+        }
     }
     
     destroy(): void {
