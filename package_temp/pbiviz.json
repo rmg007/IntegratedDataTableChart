@@ -2,12 +2,12 @@
   "visual": {
     "name": "IntegratedDataTableChart",
     "displayName": "Integrated Data Table Chart",
-    "guid": "IntegratedDataTableChart_1234567890",
+    "guid": "IntegratedDataTableChart_EA123456789012345678901234567890",
     "visualClassName": "IntegratedDataTableChart",
     "version": "1.1.0.0",
-    "description": "A chart with integrated data table featuring pixel-perfect alignment and comprehensive formatting options",
-    "supportUrl": "https://github.com/powerbi-custom-visuals/IntegratedDataTableChart",
-    "gitHubUrl": "https://github.com/powerbi-custom-visuals/IntegratedDataTableChart"
+    "description": "Enterprise chart with integrated data table featuring pixel-perfect alignment",
+    "supportUrl": "",
+    "gitHubUrl": ""
   },
   "apiVersion": "5.9.0",
   "author": {
@@ -20,8 +20,5 @@
   "externalJS": [],
   "style": "style/visual.less",
   "capabilities": "capabilities.json",
-  "dependencies": {
-    "d3": "7.8.5"
-  },
   "stringResources": []
 }
