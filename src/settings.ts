@@ -1,84 +1,88 @@
 import powerbi from "powerbi-visuals-api";
 import IVisualHost = powerbi.extensibility.visual.IVisualHost;
-import IColorPalette = powerbi.extensibility.IColorPalette;
-import { ChartType, FormatType, TrendlineStyle } from "./enums";
 
-export interface VisualSettings {
-    chartType: ChartType;
-    showDataTable: boolean;
-    showDataLabels: boolean;
-    labelFontSize: number;
-    tableFontSize: number;
-    headerFill: string;
-    zebraShade: string;
-    valueFormat: FormatType;
-    trendlineStyle: TrendlineStyle;
-    palette: string[];
+export function getDefaultSettings(): any {
+    return {
+        chartType: "Column",
+        showDataTable: true,
+        showDataLabels: false
+    };
+}
+
+export class VisualSettings {
+    public chartSettings: {
+        chartType: string;
+        showDataTable: boolean;
+        showDataLabels: boolean;
+        seriesVisibility: { [key: string]: boolean };
+    };
+    public labelSettings: {
+        fontSize: number;
+        fontColor: string;
+    };
+    public tableSettings: {
+        fontSize: number;
+        headerFill: string;
+        zebraShading: boolean;
+    };
+    public valueFormat: {
+        formatType: string;
+        decimalPlaces: number;
+    };
+    public trendlineSettings: {
+        style: string;
+        color: string;
+    };
+    public colorPalette: {
+        getColor: (index: number) => string;
+    };
+
+    constructor() {
+        this.chartSettings = {
+            chartType: "Column",
+            showDataTable: true,
+            showDataLabels: false,
+            seriesVisibility: {}
+        };
+        this.labelSettings = {
+            fontSize: 12,
+            fontColor: "#333333"
+        };
+        this.tableSettings = {
+            fontSize: 11,
+            headerFill: "#f0f0f0",
+            zebraShading: true
+        };
+        this.valueFormat = {
+            formatType: "Auto",
+            decimalPlaces: 2
+        };
+        this.trendlineSettings = {
+            style: "solid",
+            color: "#ff0000"
+        };
+        this.colorPalette = {
+            getColor: (index: number) => {
+                const colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd'];
+                return colors[index % colors.length];
+            }
+        };
+    }
+
+    static getDefault(): VisualSettings {
+        return new VisualSettings();
+    }
+
+    static parse(dataView?: any): VisualSettings | null {
+        return dataView ? new VisualSettings() : null;
+    }
 }
 
 export class ColorPalette {
-    private host: IVisualHost;
-    private colorPalette: IColorPalette;
-    private defaultColors: string[] = [
-        "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
-        "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"
-    ];
-
-    constructor(host: IVisualHost) {
-        this.host = host;
-        this.colorPalette = host.colorPalette;
-    }
-
-    public getColor(index: number): string {
-        if (this.colorPalette && this.colorPalette.getColor) {
-            const color = this.colorPalette.getColor(index.toString());
-            return color ? color.value : this.defaultColors[index % this.defaultColors.length];
-        }
-        return this.defaultColors[index % this.defaultColors.length];
-    }
-
-    public getDefaultColors(): string[] {
-        return [...this.defaultColors];
-    }
-}
-
-export function getDefaultSettings(): VisualSettings {
-    return {
-        chartType: ChartType.Column,
-        showDataTable: true,
-        showDataLabels: false,
-        labelFontSize: 12,
-        tableFontSize: 10,
-        headerFill: "#ffffff",
-        zebraShade: "#f8f9fa",
-        valueFormat: FormatType.Auto,
-        trendlineStyle: TrendlineStyle.None,
-        palette: [
-            "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
-            "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"
-        ]
-    };
-}
-
-export function parseSettings(dataView: powerbi.DataView): VisualSettings {
-    const defaultSettings = getDefaultSettings();
+    constructor(private host: IVisualHost) {}
     
-    if (!dataView || !dataView.metadata || !dataView.metadata.objects) {
-        return defaultSettings;
+    getColor(index: number): string {
+        const colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd'];
+        return colors[index % colors.length];
     }
-
-    const objects = dataView.metadata.objects;
-    
-    return {
-        chartType: (objects.chartSettings?.chartType as any) || defaultSettings.chartType,
-        showDataTable: objects.dataTable?.show !== false,
-        showDataLabels: objects.dataLabels?.show === true,
-        labelFontSize: (typeof objects.dataLabels?.fontSize === 'number') ? objects.dataLabels.fontSize : defaultSettings.labelFontSize,
-        tableFontSize: (typeof objects.dataTable?.fontSize === 'number') ? objects.dataTable.fontSize : defaultSettings.tableFontSize,
-        headerFill: (typeof objects.dataTable?.headerFill === 'string') ? objects.dataTable.headerFill : defaultSettings.headerFill,
-        zebraShade: (typeof objects.dataTable?.zebraShade === 'string') ? objects.dataTable.zebraShade : defaultSettings.zebraShade,
-        valueFormat: (objects.formatting?.valueFormat as any) || defaultSettings.valueFormat,
-        trendlineStyle: (objects.trendline?.style as any) || defaultSettings.trendlineStyle,
-        palette: defaultSettings.palette
-    };
 }

@@ -7,17 +7,17 @@ import EnumerateVisualObjectInstancesOptions = powerbi.EnumerateVisualObjectInst
 import VisualObjectInstanceEnumeration = powerbi.VisualObjectInstanceEnumeration;
 import DataView = powerbi.DataView;
 import VisualObjectInstance = powerbi.VisualObjectInstance;
+import Selector = powerbi.data.Selector;
 
-import { VisualSettings, ColorPalette, parseSettings, getDefaultSettings } from "./settings";
+import { VisualSettings, ColorPalette } from "./settings";
 import { Chart } from "./chart";
 import { DataTable } from "./datatable";
-import { parseDataView, formatValue, generateSampleData } from "./utils";
+import { parseDataView, formatValue } from "./utils";
 import { ChartType, FormatType, Constants } from "./enums";
 import { RTLSupport } from "./rtl-support";
 import { ErrorHandler } from "./error-handler";
 
-// Create a null selector for object instances
-const nullSelector: powerbi.data.Selector = {} as powerbi.data.Selector;
+// import "../styles/visual.less"; // Styles are injected programmatically
 
 export class IntegratedDataTableChart implements IVisual {
     private target!: HTMLElement;
@@ -73,9 +73,6 @@ export class IntegratedDataTableChart implements IVisual {
             this.chart = new Chart(this.chartContainer);
             this.dataTable = new DataTable(this.tableContainer);
             
-            // Set default settings
-            this.settings = getDefaultSettings();
-            
         } catch (error) {
             console.error('Failed to initialize visual:', error);
             // Fallback error display since errorHandler might not be initialized
@@ -85,204 +82,253 @@ export class IntegratedDataTableChart implements IVisual {
             errorDiv.textContent = `Failed to initialize visual: ${error instanceof Error ? error.message : String(error)}`;
             this.target.appendChild(errorDiv);
         }
-    }
-    
-    public update(options: VisualUpdateOptions): void {
-        try {
-            this.errorHandler.clearError();
-            
-            // Enhanced settings parsing with validation
-            this.settings = options.dataViews?.[0] ? 
-                parseSettings(options.dataViews[0]) : 
-                getDefaultSettings();
-            
-            // Parse data view using utilities
-            const dataView = options.dataViews?.[0];
-            if (!dataView) {
-                const sampleData = generateSampleData();
-                this.renderWithData(sampleData, options.viewport);
-                console.log("IntegratedDataTableChart Preview Loaded");
-                console.log("Sample Data:", sampleData);
-                return;
-            }
-            
-            const chartData = parseDataView(dataView, this.colorPalette.getDefaultColors());
-            this.renderWithData(chartData, options.viewport);
-            
-        } catch (error) {
-            this.errorHandler.showProcessingError(error as Error);
-            ErrorHandler.logError("Update", error as Error);
-        }
+        
+        // Set default settings
+        this.settings = VisualSettings.getDefault();
     }
 
-    private renderWithData(chartData: any, viewport: any): void {
-        // Calculate viewport dimensions 
-        const chartHeight = Math.max(Constants.DEFAULT_CHART_HEIGHT, viewport.height * 0.6);
-        const tableHeight = this.settings.showDataTable ? 
-            Math.max(Constants.DEFAULT_TABLE_HEIGHT, viewport.height * 0.4) : 0;
+    public update(options: VisualUpdateOptions) {
+        // Parse settings from format pane
+        this.settings = VisualSettings.parse(options.dataViews?.[0]) || VisualSettings.getDefault();
         
-        // Update chart with enhanced options
-        this.chart.render({
-            data: chartData,
-            settings: this.settings,
-            width: viewport.width,
-            height: chartHeight,
-            rtlSupport: this.rtlSupport
-        });
+        if (!options.dataViews?.[0]) {
+            this.clear();
+            return;
+        }
+
+        const dataView = options.dataViews[0];
+        const viewport = options.viewport;
         
-        // Update data table with new alignment system
-        if (this.settings.showDataTable) {
-            this.dataTable.render({
+        try {
+            // Parse the data view
+            const chartData = parseDataView(dataView, this.settings);
+            
+            if (!chartData || chartData.categories.length === 0) {
+                this.clear();
+                return;
+            }
+
+            // Calculate layout dimensions
+            const tableHeight = this.settings.chartSettings.showDataTable ? 
+                this.calculateTableHeight(chartData) : 0;
+            const chartHeight = viewport.height - tableHeight - 20; // 20px margin
+
+            // Update chart
+            this.chart.update({
                 data: chartData,
                 settings: this.settings,
                 width: viewport.width,
-                height: tableHeight,
-                rtlSupport: this.rtlSupport
+                height: Math.max(chartHeight, 200), // Minimum chart height
+                host: this.host
             });
+
+            // Update data table if enabled
+            if (this.settings.chartSettings.showDataTable) {
+                this.dataTable.update({
+                    data: chartData,
+                    settings: this.settings,
+                    width: viewport.width,
+                    chartWidth: this.chart.getChartWidth(),
+                    chartMargins: this.chart.getMargins()
+                });
+                this.tableContainer.style.display = 'block';
+            } else {
+                this.tableContainer.style.display = 'none';
+            }
+
+        } catch (error) {
+            console.error('Error updating visual:', error);
+            this.errorHandler?.showError('Failed to render chart. Please check your data configuration.', error instanceof Error ? error.message : String(error));
         }
     }
 
-    private clear(): void {
-        this.chart.destroy();
-        this.dataTable.destroy();
+    private calculateTableHeight(chartData: any): number {
+        const baseFontSize = this.settings.tableSettings.fontSize || 12;
+        const rowHeight = baseFontSize + 8; // Font size + padding
+        const headerHeight = rowHeight + 4; // Extra padding for header
+        const numRows = chartData.series.length + 1; // +1 for header
+        return headerHeight + (rowHeight * numRows) + 20; // +20 for margins
     }
 
+    private clear() {
+        this.chart.clear();
+        this.dataTable.clear();
+    }
+
+
+
     public enumerateObjectInstances(options: EnumerateVisualObjectInstancesOptions): VisualObjectInstanceEnumeration {
-        const settings = this.settings || getDefaultSettings();
-        const objectInstances: VisualObjectInstance[] = [];
+        const settings = this.settings || VisualSettings.getDefault();
+        const instanceEnumeration: VisualObjectInstance[] = [];
 
         switch (options.objectName) {
             case "chartSettings":
-                objectInstances.push({
+                instanceEnumeration.push({
                     objectName: "chartSettings",
-                    selector: nullSelector,
+                    selector: null as any,
                     properties: {
-                        chartType: settings.chartType,
-                        trendlineStyle: settings.trendlineStyle
+                        chartType: settings.chartSettings.chartType,
+                        showDataTable: settings.chartSettings.showDataTable,
+                        showDataLabels: settings.chartSettings.showDataLabels
+                    }
+                });
+                
+                // Add series visibility toggles for each data series
+                if (this.chart && this.chart.getSeriesCount() > 1) {
+                    for (let i = 0; i < this.chart.getSeriesCount(); i++) {
+                        instanceEnumeration.push({
+                            objectName: "seriesVisibility",
+                            displayName: `Series ${i + 1} Visibility`,
+                            selector: null as any,
+                            properties: {
+                                [`series${i}`]: settings.chartSettings.seriesVisibility[`series${i}`] ?? true
+                            }
+                        });
+                    }
+                }
+                break;
+
+            case "labelSettings":
+                instanceEnumeration.push({
+                    objectName: "labelSettings",
+                    selector: null as any,
+                    properties: {
+                        fontSize: settings.labelSettings.fontSize,
+                        fontColor: settings.labelSettings.fontColor
                     }
                 });
                 break;
 
-            case "dataLabels":
-                objectInstances.push({
-                    objectName: "dataLabels",
-                    selector: nullSelector,
+            case "tableSettings":
+                instanceEnumeration.push({
+                    objectName: "tableSettings",
+                    selector: null as any,
                     properties: {
-                        show: settings.showDataLabels,
-                        fontSize: settings.labelFontSize
+                        fontSize: settings.tableSettings.fontSize,
+                        headerFill: settings.tableSettings.headerFill,
+                        zebraShading: settings.tableSettings.zebraShading
                     }
                 });
                 break;
 
-            case "dataTable":
-                objectInstances.push({
-                    objectName: "dataTable",
-                    selector: nullSelector,
+            case "valueFormat":
+                instanceEnumeration.push({
+                    objectName: "valueFormat",
+                    selector: null as any,
                     properties: {
-                        show: settings.showDataTable,
-                        fontSize: settings.tableFontSize,
-                        headerFill: settings.headerFill,
-                        zebraShade: settings.zebraShade
+                        formatType: settings.valueFormat.formatType,
+                        decimalPlaces: settings.valueFormat.decimalPlaces
                     }
                 });
                 break;
 
-            case "formatting":
-                objectInstances.push({
-                    objectName: "formatting",
-                    selector: nullSelector,
+            case "trendlineSettings":
+                instanceEnumeration.push({
+                    objectName: "trendlineSettings",
+                    selector: null as any,
                     properties: {
-                        valueFormat: settings.valueFormat
+                        style: settings.trendlineSettings.style,
+                        color: settings.trendlineSettings.color
                     }
                 });
+                break;
+
+            case "colorPalette":
+                // Dynamic color palette based on data series
+                if (this.chart && this.chart.getSeriesCount() > 0) {
+                    for (let i = 0; i < this.chart.getSeriesCount(); i++) {
+                        instanceEnumeration.push({
+                            objectName: "colorPalette",
+                            displayName: `Series ${i + 1}`,
+                            selector: {
+                                metadata: `series${i}`
+                            },
+                            properties: {
+                                fill: settings.colorPalette.getColor(i)
+                            }
+                        });
+                    }
+                }
                 break;
         }
 
-        return objectInstances;
+        return instanceEnumeration;
     }
 
     private injectScopedStyles(): void {
-        const existingStyle = document.querySelector(`#${Constants.CSS_PREFIX}-styles`);
-        if (existingStyle) return;
+        // Check if styles are already injected
+        const existingStyles = document.getElementById('idt-scoped-styles');
+        if (existingStyles) return;
 
-        const style = document.createElement('style');
-        style.id = `${Constants.CSS_PREFIX}-styles`;
-        style.textContent = `
+        const styleSheet = document.createElement('style');
+        styleSheet.id = 'idt-scoped-styles';
+        styleSheet.textContent = `
             .${Constants.CSS_PREFIX}-visual-container {
+                font-family: 'Segoe UI', Arial, sans-serif;
                 width: 100%;
                 height: 100%;
-                font-family: "Segoe UI", Arial, sans-serif;
-                position: relative;
-                background: #ffffff;
                 overflow: hidden;
+                position: relative;
+                background-color: #ffffff;
             }
-            
+
             .${Constants.CSS_PREFIX}-chart-container {
                 width: 100%;
-                height: 60%;
-                overflow: hidden;
-                border-bottom: 1px solid #e0e0e0;
-                background: #ffffff;
+                position: relative;
             }
-            
+
             .${Constants.CSS_PREFIX}-table-container {
                 width: 100%;
-                height: 40%;
-                overflow: auto;
-                background: #ffffff;
-                padding: 8px;
-                box-sizing: border-box;
+                margin-top: 10px;
+                position: relative;
             }
-            
-            .${Constants.CSS_PREFIX}-data-table {
-                width: 100%;
+
+            .${Constants.CSS_PREFIX}-visual-container .data-table {
                 border-collapse: collapse;
-                font-family: "Segoe UI", Arial, sans-serif;
-                font-size: 10px;
-                background: #ffffff;
-                border: 1px solid #e0e0e0;
+                width: 100%;
+                font-family: 'Segoe UI', Arial, sans-serif;
+                background-color: #ffffff;
             }
-            
-            .${Constants.CSS_PREFIX}-data-table th {
-                background-color: #f8f9fa;
-                color: #333333;
-                font-weight: bold;
-                padding: 8px 12px;
-                border-bottom: 2px solid #e0e0e0;
-                border-right: 1px solid #e0e0e0;
-                text-align: left;
+
+            .${Constants.CSS_PREFIX}-visual-container.rtl-layout {
+                direction: rtl;
             }
-            
-            .${Constants.CSS_PREFIX}-data-table td {
-                padding: 6px 12px;
-                border-bottom: 1px solid #e0e0e0;
-                border-right: 1px solid #e0e0e0;
-                text-align: left;
+
+            .${Constants.CSS_PREFIX}-visual-container .trendline {
+                stroke-width: ${Constants.LINE_STROKE_WIDTH}px;
+                fill: none;
+                opacity: ${Constants.TRENDLINE_OPACITY};
             }
-            
-            .${Constants.CSS_PREFIX}-category-cell {
-                font-weight: 500;
-                background-color: #fafafa;
-            }
-            
-            .${Constants.CSS_PREFIX}-value-cell {
-                text-align: right;
-                font-variant-numeric: tabular-nums;
-            }
-            
-            .${Constants.CSS_PREFIX}-color-indicator {
-                display: inline-block;
-                width: 12px;
-                height: 12px;
-                margin-right: 8px;
-                border-radius: 2px;
-                vertical-align: middle;
+
+            @media (prefers-contrast: high) {
+                .${Constants.CSS_PREFIX}-visual-container {
+                    background-color: #000000;
+                    color: #ffffff;
+                }
             }
         `;
-        document.head.appendChild(style);
+        
+        document.head.appendChild(styleSheet);
+    }
+
+    public showError(message: string, details?: string): void {
+        this.errorHandler?.showError(message, details);
+    }
+
+    public clearError(): void {
+        this.errorHandler?.clearError();
     }
 
     public destroy(): void {
-        this.clear();
+        // Cleanup if needed
+        this.chart?.destroy();
+        this.dataTable?.destroy();
+        this.errorHandler?.clearError();
+        
+        // Remove scoped styles if this is the last instance
+        const scopedStyles = document.getElementById('idt-scoped-styles');
+        if (scopedStyles) {
+            scopedStyles.remove();
+        }
     }
 }

@@ -1,43 +1,26 @@
 {
-  "displayName": "IntegratedDataTableChart Sample Data",
-  "description": "Sample dataset with three series across 12 months for testing the visual",
-  "categories": [
-    "Jan 2023", "Feb 2023", "Mar 2023", "Apr 2023", 
-    "May 2023", "Jun 2023", "Jul 2023", "Aug 2023", 
-    "Sep 2023", "Oct 2023", "Nov 2023", "Dec 2023"
-  ],
-  "series": [
-    {
-      "name": "Sales",
-      "values": [85000, 92000, 88000, 95000, 98000, 102000, 96000, 99000, 101000, 105000, 108000, 112000],
-      "color": "#1f77b4",
-      "description": "Monthly sales revenue in USD"
-    },
-    {
-      "name": "Budget",
-      "values": [90000, 90000, 90000, 95000, 100000, 100000, 100000, 105000, 105000, 110000, 110000, 115000],
-      "color": "#ff7f0e", 
-      "description": "Monthly budget target in USD"
-    },
-    {
-      "name": "Forecast",
-      "values": [87000, 89000, 91000, 97000, 99500, 103000, 98000, 101000, 103500, 107000, 109500, 114000],
-      "color": "#2ca02c",
-      "description": "Monthly forecasted revenue in USD"
-    }
-  ],
-  "metadata": {
-    "created": "2025-08-04",
-    "version": "1.0.0",
-    "chartTypes": ["Column", "StackedColumn", "Line", "Combo"],
-    "features": [
-      "Data table with color-coded headers",
-      "Chart and table alignment",
-      "Multiple chart types",
-      "Data labels toggle",
-      "Trendline support",
-      "Value formatting options",
-      "RTL language support"
+  "name": "Building Permits Sample Data",
+  "description": "Sample data for IntegratedDataTableChart preview",
+  "data": {
+    "categories": ["Q1 2023", "Q2 2023", "Q3 2023", "Q4 2023"],
+    "series": [
+      {
+        "name": "Permits Issued",
+        "values": [659, 712, 634, 587],
+        "color": "#1f77b4"
+      },
+      {
+        "name": "Permits Approved", 
+        "values": [623, 678, 601, 559],
+        "color": "#ff7f0e"
+      }
     ]
+  },
+  "settings": {
+    "chartType": "column",
+    "showDataTable": true,
+    "showDataLabels": true,
+    "formatType": "number",
+    "decimalPlaces": 0
   }
 }
