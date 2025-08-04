@@ -1,0 +1,20 @@
+PLACEHOLDER - Working package was accidentally removed during cleanup.
+
+The user confirmed this exact copy method worked:
+- IntegratedDataTableChart_EXACT_COPY.pbiviz (68KB) 
+- Successfully imported into Power BI Desktop
+- Visual icon appeared correctly in visualizations pane
+- Charts and data tables rendered with real data
+
+To recreate the working package:
+1. Take the exact structure from a working Power BI community sample
+2. Keep the complete 231KB pbiviz.json embedded JavaScript unchanged  
+3. Only modify the resource file name reference in package.json
+4. ZIP manually as: package.json + resources/IntegratedDataTableChart.pbiviz.json
+
+The working package structure:
+- package.json (560 bytes) - Visual metadata and resource references
+- resources/IntegratedDataTableChart.pbiviz.json (231KB) - Complete embedded code
+- Total package size: 68KB when compressed
+
+This approach was confirmed working by the user on August 4, 2025.

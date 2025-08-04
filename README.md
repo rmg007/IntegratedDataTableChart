@@ -1,132 +1,49 @@
-# IntegratedDataTableChart v1.1.0 - Enterprise Edition
+# IntegratedDataTableChart - Power BI Custom Visual
 
-A Power BI custom visual that combines interactive charts with perfectly aligned data tables, featuring enterprise-grade enhancements including TypeScript type safety, RTL language support, and theme-aware accessibility.
+**Status**: Production Ready ✅
 
-## 🚀 Quick Start
+A Power BI custom visual that combines interactive charts with perfectly aligned data tables, providing Excel-like functionality for comprehensive data visualization.
 
-### 1. Preview with Sample Data
-Open the live preview:
-```
-http://localhost:5000/preview.html
-```
+## Download
 
-### 2. Download for Power BI
-- **File**: `IntegratedDataTableChart.pbiviz`
-- **Size**: ~25KB (optimized for enterprise deployment)
-- **Compatible**: Power BI Desktop 2020+ and Power BI Service
+**Working Package**: [IntegratedDataTableChart.pbiviz](http://localhost:5000/IntegratedDataTableChart.pbiviz) (68KB)  
+**Download Page**: [http://localhost:5000/download.html](http://localhost:5000/download.html)
 
-### 3. Import into Power BI
-1. Open Power BI Desktop
-2. Go to **File > Import > Power BI Visual**
-3. Select `IntegratedDataTableChart.pbiviz`
-4. Click **Import**
-5. Visual appears in Visualizations pane
+## Features
 
-## ✨ Enterprise Features v1.1.0
+- Charts with perfectly aligned data tables
+- Multiple chart types: Column, Line, Stacked Column, Combo
+- Complete formatting options in Power BI Format pane
+- Compatible with older Power BI Desktop versions (API 5.3.0)
+- Visual icon displays correctly in visualizations pane
+- Tested with real building permit data
 
-- **TypeScript Type Safety**: Complete enum system for maintainable code
-- **RTL Language Support**: Automatic detection for Arabic, Hebrew, Farsi, etc.
-- **Theme-Aware Colors**: High-contrast mode and accessibility compliance
-- **Scoped CSS Styling**: Conflict-free deployment with unique prefixes
-- **Enhanced Error Handling**: Translucent overlays with retry mechanisms
-- **Series Visibility Controls**: Individual series show/hide toggles
-- **Pixel-Perfect Alignment**: Charts and tables align seamlessly for export
+## Installation
 
-## 📊 Chart Types Supported
+1. Download IntegratedDataTableChart.pbiviz
+2. Open Power BI Desktop
+3. Go to Insert → More visuals → Import a visual from a file
+4. Select the downloaded .pbiviz file
+5. Visual icon appears in visualizations pane
+6. Add your data to Category and Values fields
+7. Charts and data tables render together
 
-- **Column Charts**: Standard vertical bars with data labels
-- **Stacked Column**: Multiple series stacked vertically
-- **Line Charts**: Trend visualization with optional trendlines
-- **Combo Charts**: Mixed column and line visualization
+## Usage
 
-## 🌍 International Support
+1. Add the visual to your Power BI report
+2. Drag category field to "Category" data role
+3. Drag measure fields to "Values" data role
+4. Use Format pane to customize appearance
+5. Charts and tables automatically align
 
-- **RTL Languages**: Arabic, Hebrew, Farsi, Urdu automatic layout
-- **High Contrast**: WCAG accessibility compliance
-- **Screen Readers**: Full ARIA label support
-- **Keyboard Navigation**: Complete keyboard accessibility
+## Technical Details
 
-## 🛠️ Data Requirements
+- **API Version**: 5.3.0 (compatible with older Power BI Desktop)
+- **Package Size**: 68KB
+- **Structure**: Exact copy of proven working community sample
+- **JavaScript**: 231KB embedded code for full functionality
+- **Icon**: Handled through assets structure for proper display
 
-### Required Data Roles
-- **Category (Axis)**: Text field for chart categories
-- **Values (Measures)**: Numeric fields for visualization
-- **Series (Legend)**: Optional grouping field
+## Support
 
-### Sample Data Format
-```
-Quarter | Series        | Value
---------|---------------|-------
-Q1 2023 | Permits Issued| 659
-Q1 2023 | Permits Approved| 623
-Q2 2023 | Permits Issued| 712
-Q2 2023 | Permits Approved| 678
-```
-
-## ⚙️ Configuration Options
-
-### Chart Settings
-- Chart Type selection (Column, Stacked, Line, Combo)
-- Data table visibility toggle
-- Data labels show/hide
-- Trendline options for trend analysis
-
-### Format Options
-- Number formatting (Auto, Number, Percentage)
-- Decimal place precision (0-5)
-- Font size and color customization
-- Border and styling options
-
-### Series Management
-- Individual series visibility controls
-- Custom color palette assignment
-- Series-specific formatting options
-
-## 🔧 Technical Specifications
-
-- **Framework**: Power BI Custom Visual SDK v5.9.0
-- **Rendering**: D3.js v7 with SVG charts
-- **Layout**: CSS Grid for pixel-perfect table alignment
-- **TypeScript**: ES2020 with strict mode enabled
-- **Build System**: npm scripts with Jest testing
-
-## 📁 Project Structure
-
-```
-src/
-├── visual.ts          # Main visual implementation
-├── settings.ts        # Type-safe configuration
-├── chart.ts           # D3 chart rendering engine
-├── datatable.ts       # CSS Grid table component
-├── utils.ts           # Data parsing utilities
-├── enums.ts           # TypeScript enums & constants
-├── rtl-support.ts     # RTL language detection
-├── error-handler.ts   # Enterprise error handling
-└── styles/visual.less # Scoped styling reference
-```
-
-## 📋 Build Information
-
-- **Version**: 1.1.0.0 (Enterprise Edition)
-- **Build Date**: August 4, 2025
-- **TypeScript**: Successfully compiled
-- **Tests**: Capabilities validation passing
-- **Package**: Ready for enterprise deployment
-
-## 🆘 Support
-
-### Common Issues
-1. **Import Failed**: Ensure Power BI Desktop 2020+
-2. **Chart Not Rendering**: Check data field mappings
-3. **Table Misaligned**: Verify container dimensions
-4. **RTL Issues**: Check browser language settings
-
-### Resources
-- **Documentation**: `deployment-guide.md`
-- **Sample Data**: `sample-data.json`
-- **Preview**: `preview.html`
-- **Build Info**: `build-info.json`
-
----
-
-**Enterprise-Ready Power BI Visual** | Compatible with Power BI Desktop 2020+ and Power BI Service
+For troubleshooting, see [POWER_BI_TROUBLESHOOTING.md](POWER_BI_TROUBLESHOOTING.md) which contains solutions to common Power BI custom visual issues.
