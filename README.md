@@ -79,20 +79,41 @@ The visual includes sample data from economic indicators:
 
 ## Development
 
+### New Features in v1.1.0
+
+#### TypeScript Enums
+- **ChartType**: Column, StackedColumn, Line, Combo
+- **FormatType**: Auto, Number, Percentage  
+- **TrendlineStyle**: Dashed, Dotted, Solid
+
+#### RTL Support
+- Automatic detection of right-to-left languages (Arabic, Hebrew, etc.)
+- Proper table column order reversal for RTL layouts
+- Chart and table alignment adjustments
+
+#### Series Visibility Toggle
+- Individual series can be hidden/shown dynamically
+- Multi-select property in chart settings
+- Preserves data integrity when series are toggled
+
 ### File Structure
 
 ```
 src/
-  ├── visual.ts        # Main IVisual implementation
-  ├── settings.ts      # Format pane settings management
-  ├── chart.ts         # D3.js chart rendering engine
-  ├── datatable.ts     # CSS Grid-based data table
-  ├── utils.ts         # Data parsing and utilities
+  ├── visual.ts        # Main IVisual implementation with theme-aware colors
+  ├── settings.ts      # Type-safe settings with enum support
+  ├── chart.ts         # D3.js chart engine with enhanced trendlines
+  ├── datatable.ts     # CSS Grid-based data table with RTL support
+  ├── utils.ts         # Data parsing and validation utilities
+  ├── enums.ts         # TypeScript enums and constants
+  ├── rtl-support.ts   # Right-to-left language support
+  ├── error-handler.ts # Enhanced error overlay system
   └── styles/
-      └── visual.less  # Component styling with accessibility
+      └── visual.less  # Scoped styling with accessibility
 test/
   ├── setup.ts         # Jest configuration
-  ├── capabilities.test.ts  # Capabilities validation
+  ├── capabilities.test.ts     # Capabilities validation
+  ├── export-snapshot.test.ts  # Export testing with data integrity
   └── visual.test.ts   # Visual component tests
 ```
 

@@ -2,7 +2,18 @@
 
 This is a Power BI custom visual called "Integrated Data Table Chart" that combines interactive charts with perfectly aligned data tables. The visual provides Excel-like functionality where users can display column charts, stacked charts, line charts, or combo charts alongside an integrated data table that shows the underlying data with consistent formatting and color coding.
 
-The visual supports multiple chart types (Column, Stacked Column, Line, Combo), comprehensive formatting options, trendline overlays, and accessibility features. It's built using the Power BI Custom Visual SDK with D3.js for chart rendering and CSS Grid for table layout.
+## Version 1.1.0 - Enterprise Edition
+
+The visual now includes enterprise-grade features including TypeScript enums for type safety, RTL (right-to-left) language support, theme-aware color palettes, scoped CSS styling, comprehensive error handling with translucent overlays, and export snapshot testing for data integrity verification.
+
+Key enhancements:
+- **TypeScript Enums**: ChartType, FormatType, TrendlineStyle, Constants for maintainable code
+- **RTL Support**: Automatic detection and layout adjustment for Arabic, Hebrew, and other RTL languages
+- **Theme-Aware Colors**: Automatic high-contrast mode detection and accessibility compliance
+- **Scoped Styling**: CSS isolation prevents conflicts with other visuals
+- **Enhanced Error Handling**: User-friendly error overlays with technical details
+- **Series Visibility**: Individual series show/hide toggles in chart settings
+- **Export Testing**: Comprehensive data integrity verification for PDF/PNG exports
 
 # User Preferences
 
@@ -17,11 +28,14 @@ Preferred communication style: Simple, everyday language.
 - **Styling**: LESS preprocessor for component styling with accessibility support
 
 ## Core Components
-- **Visual Controller** (`visual.ts`): Main IVisual implementation that orchestrates chart and table rendering
-- **Chart Engine** (`chart.ts`): D3-based chart renderer supporting multiple chart types and trendlines
-- **Data Table** (`datatable.ts`): CSS Grid-based table component with pixel-perfect chart alignment
-- **Settings Manager** (`settings.ts`): Strongly-typed configuration interface for formatting pane integration
-- **Data Parser** (`utils.ts`): Data transformation utilities for Power BI DataView processing
+- **Visual Controller** (`visual.ts`): Main IVisual implementation with theme-aware colors, scoped styling, and enterprise error handling
+- **Chart Engine** (`chart.ts`): D3-based chart renderer with TypeScript enums and enhanced trendline support
+- **Data Table** (`datatable.ts`): CSS Grid-based table component with RTL support and pixel-perfect alignment
+- **Settings Manager** (`settings.ts`): Type-safe configuration with enum validation and dynamic color palettes
+- **Data Parser** (`utils.ts`): Enhanced data transformation with validation and error handling
+- **Type Definitions** (`enums.ts`): TypeScript enums and constants for type safety
+- **RTL Support** (`rtl-support.ts`): Right-to-left language detection and layout adjustments
+- **Error Handler** (`error-handler.ts`): Enterprise-grade error overlay system with retry mechanisms
 
 ## Data Processing Pipeline
 - **Input**: Power BI DataView with categorical data (categories, series, measures)

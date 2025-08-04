@@ -1,11 +1,14 @@
 import powerbi from "powerbi-visuals-api";
 import DataView = powerbi.DataView;
 import Fill = powerbi.Fill;
+import IVisualHost = powerbi.extensibility.visual.IVisualHost;
+import { ChartType, FormatType, TrendlineStyle, Constants } from "./enums";
 
 export class ChartSettings {
-    public chartType: string = "column";
+    public chartType: ChartType = ChartType.Column;
     public showDataTable: boolean = true;
     public showDataLabels: boolean = true;
+    public seriesVisibility: { [key: string]: boolean } = {};
 }
 
 export class LabelSettings {
@@ -20,17 +23,31 @@ export class TableSettings {
 }
 
 export class ValueFormat {
-    public formatType: string = "auto";
-    public decimalPlaces: number = 0;
+    public formatType: FormatType = FormatType.Auto;
+    public decimalPlaces: number = Constants.DEFAULT_DECIMAL_PLACES;
 }
 
 export class ColorPalette {
-    private colors: string[] = [
-        "#5B9BD5", "#70AD47", "#FFC000", "#FF6B35", "#A5A5A5",
-        "#4472C4", "#E7E6E6", "#264478", "#636363", "#997300"
-    ];
+    private colors: string[] = Constants.DEFAULT_COLORS;
+    private host: IVisualHost | null = null;
 
-    public getColor(index: number): string {
+    constructor(host?: IVisualHost) {
+        this.host = host || null;
+    }
+
+    public getColor(index: number, seriesIdentityKey?: string): string {
+        // Try to get theme color first if host is available
+        if (this.host && this.host.colorPalette && seriesIdentityKey) {
+            try {
+                const themeColor = this.host.colorPalette.getColor(seriesIdentityKey);
+                if (themeColor && themeColor.value) {
+                    return themeColor.value;
+                }
+            } catch (e) {
+                // Fallback to static palette if theme color fails
+            }
+        }
+        
         return this.colors[index % this.colors.length];
     }
 
@@ -43,12 +60,34 @@ export class ColorPalette {
     public getAllColors(): string[] {
         return [...this.colors];
     }
+
+    public getColorObject(color: string): Fill {
+        return {
+            solid: {
+                color: color
+            }
+        };
+    }
 }
 
 export class TrendlineSettings {
-    public style: string = "none";
-    public color: string = "#636363";
+    public style: TrendlineStyle = TrendlineStyle.Dashed;
+    public color: string = "#666666";
+
+    public getStrokeDashArray(): string {
+        switch (this.style) {
+            case TrendlineStyle.Dashed:
+                return Constants.DASH_ARRAY_DASHED;
+            case TrendlineStyle.Dotted:
+                return Constants.DASH_ARRAY_DOTTED;
+            case TrendlineStyle.Solid:
+            default:
+                return "";
+        }
+    }
 }
+
+
 
 export class VisualSettings {
     public chartSettings: ChartSettings = new ChartSettings();
@@ -70,11 +109,12 @@ export class VisualSettings {
 
         const objects = dataView.metadata.objects;
 
-        // Parse chart settings
+        // Parse chart settings with type safety
         if (objects.chartSettings) {
-            settings.chartSettings.chartType = objects.chartSettings.chartType as string || "column";
-            settings.chartSettings.showDataTable = objects.chartSettings.showDataTable as boolean ?? true;
-            settings.chartSettings.showDataLabels = objects.chartSettings.showDataLabels as boolean ?? true;
+            const chartTypeValue = objects.chartSettings.chartType as string;
+            settings.chartSettings.chartType = VisualSettings.parseChartType(chartTypeValue);
+            settings.chartSettings.showDataTable = VisualSettings.parseBoolean(objects.chartSettings.showDataTable, true);
+            settings.chartSettings.showDataLabels = VisualSettings.parseBoolean(objects.chartSettings.showDataLabels, true);
         }
 
         // Parse label settings
@@ -92,17 +132,19 @@ export class VisualSettings {
             settings.tableSettings.zebraShading = objects.tableSettings.zebraShading as boolean ?? true;
         }
 
-        // Parse value format
+        // Parse value format with type safety
         if (objects.valueFormat) {
-            settings.valueFormat.formatType = objects.valueFormat.formatType as string || "auto";
-            settings.valueFormat.decimalPlaces = objects.valueFormat.decimalPlaces as number || 0;
+            const formatTypeValue = objects.valueFormat.formatType as string;
+            settings.valueFormat.formatType = VisualSettings.parseFormatType(formatTypeValue);
+            settings.valueFormat.decimalPlaces = VisualSettings.parseNumber(objects.valueFormat.decimalPlaces, Constants.DEFAULT_DECIMAL_PLACES);
         }
 
-        // Parse trendline settings
+        // Parse trendline settings with type safety
         if (objects.trendlineSettings) {
-            settings.trendlineSettings.style = objects.trendlineSettings.style as string || "none";
+            const trendlineStyleValue = objects.trendlineSettings.style as string;
+            settings.trendlineSettings.style = VisualSettings.parseTrendlineStyle(trendlineStyleValue);
             const trendColorObj = objects.trendlineSettings.color as Fill;
-            settings.trendlineSettings.color = trendColorObj?.solid?.color || "#636363";
+            settings.trendlineSettings.color = trendColorObj?.solid?.color || "#666666";
         }
 
         // Parse color palette
@@ -117,5 +159,70 @@ export class VisualSettings {
         }
 
         return settings;
+    }
+
+    // Type-safe parsing helper methods
+    private static parseChartType(value: any): ChartType {
+        if (typeof value === 'string') {
+            switch (value.toLowerCase()) {
+                case 'column':
+                    return ChartType.Column;
+                case 'stackedcolumn':
+                    return ChartType.StackedColumn;
+                case 'line':
+                    return ChartType.Line;
+                case 'combo':
+                    return ChartType.Combo;
+                default:
+                    return ChartType.Column;
+            }
+        }
+        return ChartType.Column;
+    }
+
+    private static parseFormatType(value: any): FormatType {
+        if (typeof value === 'string') {
+            switch (value.toLowerCase()) {
+                case 'auto':
+                    return FormatType.Auto;
+                case 'number':
+                    return FormatType.Number;
+                case 'percentage':
+                    return FormatType.Percentage;
+                default:
+                    return FormatType.Auto;
+            }
+        }
+        return FormatType.Auto;
+    }
+
+    private static parseTrendlineStyle(value: any): TrendlineStyle {
+        if (typeof value === 'string') {
+            switch (value.toLowerCase()) {
+                case 'dashed':
+                    return TrendlineStyle.Dashed;
+                case 'dotted':
+                    return TrendlineStyle.Dotted;
+                case 'solid':
+                    return TrendlineStyle.Solid;
+                default:
+                    return TrendlineStyle.Dashed;
+            }
+        }
+        return TrendlineStyle.Dashed;
+    }
+
+    private static parseBoolean(value: any, defaultValue: boolean): boolean {
+        if (typeof value === 'boolean') {
+            return value;
+        }
+        return defaultValue;
+    }
+
+    private static parseNumber(value: any, defaultValue: number): number {
+        if (typeof value === 'number' && !isNaN(value)) {
+            return value;
+        }
+        return defaultValue;
     }
 }

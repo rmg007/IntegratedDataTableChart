@@ -1,5 +1,6 @@
 import { VisualSettings } from "./settings";
 import { ChartData } from "./utils";
+import { FormatType, Constants } from "./enums";
 
 export interface DataTableUpdateOptions {
     data: ChartData;
@@ -201,14 +202,14 @@ export class DataTable {
         const decimalPlaces = settings.valueFormat.decimalPlaces;
 
         switch (formatType) {
-            case "percent":
+            case FormatType.Percentage:
                 return `${(value * 100).toFixed(decimalPlaces)}%`;
-            case "number":
+            case FormatType.Number:
                 return value.toLocaleString(undefined, { 
                     minimumFractionDigits: decimalPlaces,
                     maximumFractionDigits: decimalPlaces 
                 });
-            case "auto":
+            case FormatType.Auto:
             default:
                 if (value % 1 === 0) {
                     return value.toLocaleString();

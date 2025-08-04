@@ -13,11 +13,17 @@ export declare class IntegratedDataTableChart implements IVisual {
     private dataTable;
     private chartContainer;
     private tableContainer;
+    private colorPalette;
+    private rtlSupport;
+    private errorHandler;
+    private visualGuid;
     constructor(options: VisualConstructorOptions);
     update(options: VisualUpdateOptions): void;
     private calculateTableHeight;
     private clear;
-    private showError;
     enumerateObjectInstances(options: EnumerateVisualObjectInstancesOptions): VisualObjectInstanceEnumeration;
+    private injectScopedStyles;
+    showError(message: string, details?: string): void;
+    clearError(): void;
     destroy(): void;
 }

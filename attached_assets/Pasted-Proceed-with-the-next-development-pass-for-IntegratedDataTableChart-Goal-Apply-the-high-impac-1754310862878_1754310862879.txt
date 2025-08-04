@@ -1,0 +1,44 @@
+Proceed with the next development pass for IntegratedDataTableChart.
+
+Goal  
+Apply the high-impact tweaks, polish items, and optional enhancements listed below without changing existing functionality.
+
+Required changes (grouped by priority)
+
+1. High-impact tweaks  
+   a. Replace string literals with TypeScript enums  
+      • Create enums ChartType, FormatType, TrendlineStyle.  
+      • Update settings parser, interfaces, and switch statements accordingly.  
+   b. Theme-aware color palette  
+      • Use host.colorPalette.getColor(seriesIdentityKey) for default fills.  
+      • Fall back to the static palette only when theme colors are unavailable.  
+   c. Fix enumerateObjectInstances color schema  
+      • Return { fill: { solid: { color: "#hex" } } } for each series item.  
+   d. Scope styles safely  
+      • Move table and chart CSS to visual.less or inject once in constructor.  
+      • Prefix all class names with id="idt-<guid>" to prevent collisions.  
+   e. Avoid data mutation in renderComboChart  
+      • Work on a local copy rather than reassigning this.data.  
+
+2. Small polish items  
+   a. Extract magic numbers to TOP_LEVEL constants (dash arrays, min chart height, etc.).  
+   b. Auto-scale percent charts to a max of 1.0 when formatType == percent.  
+   c. Improve error handling  
+      • Overlay a translucent div with the error message instead of wiping the DOM.  
+   d. Harden settings parsing with type checks before casting.  
+
+3. Optional next-phase enhancements  
+   a. RTL support  
+      • Add a function flipDirection() that swaps x-scale domain and sets dir="rtl" on the table when host.language.rtl == true.  
+   b. Snapshot-based export test  
+      • Use Power BI visual test utils to render sample data, export PNG, and diff against a baseline in Jest.  
+   c. Series visibility toggle  
+      • Add a multi-select property in chartSettings that lets report authors hide or show individual series dynamically.  
+
+Deliverables  
+• Updated repo with all changes.  
+• Passing Jest test suite, including the new export snapshot test.  
+• Packaged IntegratedDataTableChart.pbiviz.  
+• Short README section describing new enums, RTL flag, and series toggle.
+
+Keep current chart-table alignment logic intact, preserve accessibility attributes, and do not introduce additional frameworks.

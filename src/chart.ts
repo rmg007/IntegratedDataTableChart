@@ -3,6 +3,7 @@ import powerbi from "powerbi-visuals-api";
 import IVisualHost = powerbi.extensibility.visual.IVisualHost;
 import { VisualSettings } from "./settings";
 import { ChartData, SeriesData } from "./utils";
+import { ChartType, TrendlineStyle, FormatType, Constants } from "./enums";
 
 export interface ChartUpdateOptions {
     data: ChartData;
@@ -59,23 +60,23 @@ export class Chart {
 
         // Render based on chart type
         switch (this.settings.chartSettings.chartType) {
-            case "column":
+            case ChartType.Column:
                 this.renderColumnChart();
                 break;
-            case "stackedColumn":
+            case ChartType.StackedColumn:
                 this.renderStackedColumnChart();
                 break;
-            case "line":
+            case ChartType.Line:
                 this.renderLineChart();
                 break;
-            case "combo":
+            case ChartType.Combo:
                 this.renderComboChart();
                 break;
         }
 
         // Add trendline if enabled
-        if (this.settings.trendlineSettings.style !== "none" && 
-            (this.settings.chartSettings.chartType === "line" || this.settings.chartSettings.chartType === "combo")) {
+        if (this.settings.trendlineSettings.style !== TrendlineStyle.Solid && 
+            (this.settings.chartSettings.chartType === ChartType.Line || this.settings.chartSettings.chartType === ChartType.Combo)) {
             this.renderTrendline();
         }
     }
@@ -390,11 +391,11 @@ export class Chart {
         const decimalPlaces = this.settings.valueFormat.decimalPlaces;
 
         switch (formatType) {
-            case "percent":
+            case FormatType.Percentage:
                 return `${(value * 100).toFixed(decimalPlaces)}%`;
-            case "number":
+            case FormatType.Number:
                 return value.toFixed(decimalPlaces);
-            case "auto":
+            case FormatType.Auto:
             default:
                 if (value % 1 === 0) {
                     return value.toString();

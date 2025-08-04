@@ -1,1 +1,1 @@
-{"root":["./src/chart.ts","./src/datatable.ts","./src/settings.ts","./src/utils.ts","./src/visual.ts"],"version":"5.8.3"}
+{"root":["./src/chart.ts","./src/datatable.ts","./src/enums.ts","./src/error-handler.ts","./src/rtl-support.ts","./src/settings.ts","./src/utils.ts","./src/visual.ts"],"version":"5.8.3"}

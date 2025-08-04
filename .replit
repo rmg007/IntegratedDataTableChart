@@ -54,7 +54,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npx tsc --project tsconfig.json"
+args = "npx tsc --build tsconfig.json"
 
 [[workflows.workflow]]
 name = "Test"

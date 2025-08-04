@@ -9,40 +9,66 @@ import DataView = powerbi.DataView;
 import VisualObjectInstance = powerbi.VisualObjectInstance;
 import Selector = powerbi.data.Selector;
 
-import { VisualSettings } from "./settings";
+import { VisualSettings, ColorPalette } from "./settings";
 import { Chart } from "./chart";
 import { DataTable } from "./datatable";
 import { parseDataView, formatValue } from "./utils";
+import { ChartType, FormatType, Constants } from "./enums";
+import { RTLSupport } from "./rtl-support";
+import { ErrorHandler } from "./error-handler";
 
 import "../styles/visual.less";
 
 export class IntegratedDataTableChart implements IVisual {
-    private target: HTMLElement;
-    private host: IVisualHost;
-    private settings: VisualSettings;
-    private chart: Chart;
-    private dataTable: DataTable;
-    private chartContainer: HTMLDivElement;
-    private tableContainer: HTMLDivElement;
+    private target!: HTMLElement;
+    private host!: IVisualHost;
+    private settings!: VisualSettings;
+    private chart!: Chart;
+    private dataTable!: DataTable;
+    private chartContainer!: HTMLDivElement;
+    private tableContainer!: HTMLDivElement;
+    private colorPalette!: ColorPalette;
+    private rtlSupport!: RTLSupport;
+    private errorHandler!: ErrorHandler;
+    private visualGuid!: string;
     
     constructor(options: VisualConstructorOptions) {
-        this.target = options.element;
-        this.host = options.host;
-        
-        // Create main container structure
-        this.target.innerHTML = `
-            <div class="visual-container">
-                <div class="chart-container" id="chart-container"></div>
-                <div class="table-container" id="table-container"></div>
-            </div>
-        `;
-        
-        this.chartContainer = this.target.querySelector("#chart-container") as HTMLDivElement;
-        this.tableContainer = this.target.querySelector("#table-container") as HTMLDivElement;
-        
-        // Initialize components
-        this.chart = new Chart(this.chartContainer);
-        this.dataTable = new DataTable(this.tableContainer);
+        try {
+            this.target = options.element;
+            this.host = options.host;
+            this.visualGuid = Constants.VISUAL_GUID + '-' + Math.random().toString(36).substr(2, 9);
+            
+            // Initialize support utilities
+            this.colorPalette = new ColorPalette(this.host);
+            this.rtlSupport = new RTLSupport(this.host);
+            this.errorHandler = new ErrorHandler(this.target);
+            
+            // Inject scoped styles
+            this.injectScopedStyles();
+            
+            // Create main container structure with scoped CSS classes
+            this.target.innerHTML = `
+                <div class="${Constants.CSS_PREFIX}-visual-container" id="${this.visualGuid}">
+                    <div class="${Constants.CSS_PREFIX}-chart-container" id="chart-container"></div>
+                    <div class="${Constants.CSS_PREFIX}-table-container" id="table-container"></div>
+                </div>
+            `;
+            
+            const mainContainer = this.target.querySelector(`#${this.visualGuid}`) as HTMLDivElement;
+            this.rtlSupport.applyRTLToContainer(mainContainer);
+            
+            this.chartContainer = this.target.querySelector("#chart-container") as HTMLDivElement;
+            this.tableContainer = this.target.querySelector("#table-container") as HTMLDivElement;
+            
+            // Initialize components
+            this.chart = new Chart(this.chartContainer);
+            this.dataTable = new DataTable(this.tableContainer);
+            
+        } catch (error) {
+            console.error('Failed to initialize visual:', error);
+            // Fallback error display since errorHandler might not be initialized
+            this.target.innerHTML = `<div style="color: red; padding: 20px;">Failed to initialize visual: ${error instanceof Error ? error.message : String(error)}</div>`;
+        }
         
         // Set default settings
         this.settings = VisualSettings.getDefault();
@@ -99,7 +125,7 @@ export class IntegratedDataTableChart implements IVisual {
 
         } catch (error) {
             console.error('Error updating visual:', error);
-            this.showError('Failed to render chart. Please check your data configuration.');
+            this.errorHandler?.showError('Failed to render chart. Please check your data configuration.', error instanceof Error ? error.message : String(error));
         }
     }
 
@@ -116,13 +142,7 @@ export class IntegratedDataTableChart implements IVisual {
         this.dataTable.clear();
     }
 
-    private showError(message: string) {
-        this.target.innerHTML = `
-            <div class="error-container">
-                <div class="error-message">${message}</div>
-            </div>
-        `;
-    }
+
 
     public enumerateObjectInstances(options: EnumerateVisualObjectInstancesOptions): VisualObjectInstanceEnumeration {
         const settings = this.settings || VisualSettings.getDefault();
@@ -139,6 +159,20 @@ export class IntegratedDataTableChart implements IVisual {
                         showDataLabels: settings.chartSettings.showDataLabels
                     }
                 });
+                
+                // Add series visibility toggles for each data series
+                if (this.chart && this.chart.getSeriesCount() > 1) {
+                    for (let i = 0; i < this.chart.getSeriesCount(); i++) {
+                        instanceEnumeration.push({
+                            objectName: "seriesVisibility",
+                            displayName: `Series ${i + 1} Visibility`,
+                            selector: null as any,
+                            properties: {
+                                [`series${i}`]: settings.chartSettings.seriesVisibility[`series${i}`] ?? true
+                            }
+                        });
+                    }
+                }
                 break;
 
             case "labelSettings":
@@ -208,9 +242,80 @@ export class IntegratedDataTableChart implements IVisual {
         return instanceEnumeration;
     }
 
+    private injectScopedStyles(): void {
+        // Check if styles are already injected
+        const existingStyles = document.getElementById('idt-scoped-styles');
+        if (existingStyles) return;
+
+        const styleSheet = document.createElement('style');
+        styleSheet.id = 'idt-scoped-styles';
+        styleSheet.textContent = `
+            .${Constants.CSS_PREFIX}-visual-container {
+                font-family: 'Segoe UI', Arial, sans-serif;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                position: relative;
+                background-color: #ffffff;
+            }
+
+            .${Constants.CSS_PREFIX}-chart-container {
+                width: 100%;
+                position: relative;
+            }
+
+            .${Constants.CSS_PREFIX}-table-container {
+                width: 100%;
+                margin-top: 10px;
+                position: relative;
+            }
+
+            .${Constants.CSS_PREFIX}-visual-container .data-table {
+                border-collapse: collapse;
+                width: 100%;
+                font-family: 'Segoe UI', Arial, sans-serif;
+                background-color: #ffffff;
+            }
+
+            .${Constants.CSS_PREFIX}-visual-container.rtl-layout {
+                direction: rtl;
+            }
+
+            .${Constants.CSS_PREFIX}-visual-container .trendline {
+                stroke-width: ${Constants.LINE_STROKE_WIDTH}px;
+                fill: none;
+                opacity: ${Constants.TRENDLINE_OPACITY};
+            }
+
+            @media (prefers-contrast: high) {
+                .${Constants.CSS_PREFIX}-visual-container {
+                    background-color: #000000;
+                    color: #ffffff;
+                }
+            }
+        `;
+        
+        document.head.appendChild(styleSheet);
+    }
+
+    public showError(message: string, details?: string): void {
+        this.errorHandler?.showError(message, details);
+    }
+
+    public clearError(): void {
+        this.errorHandler?.clearError();
+    }
+
     public destroy(): void {
         // Cleanup if needed
         this.chart?.destroy();
         this.dataTable?.destroy();
+        this.errorHandler?.clearError();
+        
+        // Remove scoped styles if this is the last instance
+        const scopedStyles = document.getElementById('idt-scoped-styles');
+        if (scopedStyles) {
+            scopedStyles.remove();
+        }
     }
 }
