@@ -5,14 +5,15 @@
     "guid": "IntegratedDataTableChart_1234567890",
     "visualClassName": "IntegratedDataTableChart",
     "version": "1.1.0.0",
-    "description": "A chart with integrated data table featuring pixel-perfect alignment and comprehensive formatting options",
+    "description": "Chart with integrated data table",
     "supportUrl": "https://github.com/powerbi-custom-visuals/IntegratedDataTableChart",
     "gitHubUrl": "https://github.com/powerbi-custom-visuals/IntegratedDataTableChart"
   },
-  "apiVersion": "5.9.0",
+  "apiVersion": "4.7.0",
+  "id": "integratedDataTableChart",
   "author": {
-    "name": "Custom Visual Developer",
-    "email": "developer@example.com"
+    "name": "City of Berkeley",
+    "email": "planningfiscal@berkeleyca.gov"
   },
   "assets": {
     "icon": "assets/icon.png"
