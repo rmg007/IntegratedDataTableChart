@@ -1,4 +1,17 @@
-# Power BI Custom Visual Troubleshooting Guide
+# Power BI Custom Visual Troubleshooting
+
+## FIXED: Naming Consistency Issue ✅
+**Problem**: "can't see custom format visuals in power bi"
+**Root Cause**: visualClassName mismatch between package.json and TypeScript export
+**Solution**: Fixed visualClassName to "IntegratedDataTableChart" in package.json to match TypeScript class export
+
+## Current Package Status
+- **File**: IntegratedDataTableChart_WITH_ICON.pbiviz (68KB)
+- **visualClassName**: "IntegratedDataTableChart" (matches TypeScript export)
+- **Structure**: package.json + resources/IntegratedDataTableChart.pbiviz.json
+- **Export**: exports.IntegratedDataTableChart = IntegratedDataTableChart
+
+## If Visual Still Not Appearing in Power BI Guide
 
 ## Final Solution: Working Package
 

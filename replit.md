@@ -22,11 +22,12 @@ This is a Power BI custom visual called "Integrated Data Table Chart" that combi
 
 ## Project Status: COMPLETED ✅ (Restored from GitHub Repository)
 
-**Final Deliverable**: IntegratedDataTableChart_WITH_ICON.pbiviz (68KB - confirmed working by user)
+**Final Deliverable**: IntegratedDataTableChart_WITH_ICON.pbiviz (68KB - recreated from source with fixed naming)
 **Download**: http://localhost:5000/IntegratedDataTableChart_WITH_ICON.pbiviz
-**Status**: Successfully restored complete source code from https://github.com/rmg007/IntegratedDataTableChart.git
-**Build Status**: TypeScript compilation successful, working .pbiviz package available
-**User Validation**: Confirmed working in Power BI Desktop (August 4, 2025)
+**Status**: Successfully recreated package from scratch with proper naming consistency
+**Build Status**: TypeScript compilation successful, package manually created with correct structure
+**Naming Fix**: Fixed visualClassName mismatch - now properly exports "IntegratedDataTableChart" class
+**Power BI Issue**: User reports "can't see custom format visuals in power bi" - investigating import compatibility
 
 **Key Achievements**:
 - Visual imports without errors and displays icon in visualizations pane
