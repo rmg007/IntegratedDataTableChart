@@ -124,6 +124,31 @@ When working correctly, you should see these sections in Power BI's Format pane:
 ### Fix Applied
 Created IntegratedDataTableChart_WITH_FORMATTING.pbiviz with complete embedded capabilities and formatting options.
 
+## Issue: "Your version Power BI Desktop does not support this custom visual"
+
+### Root Cause
+The visual uses a newer API version (5.9.0) that's not supported by older Power BI Desktop versions in corporate environments.
+
+### Solution
+Created IntegratedDataTableChart_COMPATIBLE.pbiviz using:
+- **API Version 5.3.0**: Compatible with older Power BI Desktop versions
+- **Simplified capabilities**: Basic chart and table functionality that works across versions
+- **Reduced complexity**: Streamlined visual code for maximum compatibility
+- **Corporate-friendly**: Works with company-managed Power BI installations
+
+### Features in Compatible Version
+- Column charts with data tables
+- Basic formatting options (Show Data Table, Chart Type)
+- Font size and color controls
+- Supports up to 50 data points
+- Visual charts with aligned data tables below
+
+### Testing Process
+1. Use IntegratedDataTableChart_COMPATIBLE.pbiviz for older Power BI versions
+2. Falls back gracefully if data is missing
+3. Clear error messages for troubleshooting
+4. Compatible with corporate Power BI environments
+
 ## Development Best Practices
 - Start with working samples, not empty projects
 - Test package imports immediately

@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "author": {
+    "name": "IntegratedDataTableChart",
+    "email": "support@example.com"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/IntegratedDataTableChart.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "name": "IntegratedDataTableChart",
+    "displayName": "Integrated Data Table Chart",
+    "guid": "IntegratedDataTableChartCompatible12345",
+    "visualClassName": "Visual",
+    "version": "1.0.0",
+    "description": "Compatible charts with data tables",
+    "supportUrl": "https://community.powerbi.com",
+    "gitHubUrl": ""
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}
