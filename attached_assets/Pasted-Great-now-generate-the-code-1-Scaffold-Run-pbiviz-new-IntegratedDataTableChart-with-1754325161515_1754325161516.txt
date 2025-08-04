@@ -1,0 +1,53 @@
+Great—now generate the code.
+
+1. **Scaffold**
+   • Run `pbiviz new IntegratedDataTableChart` with the default template.  
+   • Overwrite the generated files so the repo matches this layout:  
+     ```
+     pbiviz.json
+     capabilities.json
+     tsconfig.json
+     package.json
+     src/
+       ├── visual.ts        // implements IVisual
+       ├── settings.ts      // parses formatting pane
+       ├── chart.ts         // draws SVG with D3 v7
+       ├── datatable.ts     // builds HTML table with CSS Grid
+       └── styles/visual.less
+     test/
+       visual.test.ts
+     sample-data.json
+     ```
+
+2. **Fill the files**
+   • `visual.ts` - wires everything together: constructor, update, enumerateObjectInstances.  
+   • `chart.ts` - clustered/stacked column + optional dashed trendline; reusable `renderChart(options)` function.  
+   • `datatable.ts` - grid-based table aligned to the chart; colors first column cells to match series.  
+   • `settings.ts` - strongly typed settings interface; exposes:
+        - chartType (Column | StackedColumn | Line | Combo)
+        - showDataTable (boolean)
+        - showDataLabels (boolean)
+        - labelFontSize (numeric)
+        - tableFontSize / headerFill / zebraShade
+        - valueFormat (auto | number | percent)
+        - palette (inherits report theme by default)
+        - trendlineStyle (dashed | dot | solid | none)
+
+3. **Tests**
+   • Jest test that the visual registers the expected dataRoles in `capabilities.json`.  
+   • Test that `datatable.ts` renders the correct number of rows/columns for a mocked DataView.
+
+4. **Build scripts**
+   • `npm run build` - transpile TypeScript → ES2020.  
+   • `npm run package` - output `IntegratedDataTableChart.pbiviz`.  
+   • `npm run test` - run Jest.
+
+5. **Sample data**
+   • `sample-data.json` with three series (Sales, Budget, Forecast) across 12 months.
+
+6. **README**
+   • Prereqs (`npm i -g powerbi-visuals-tools`).  
+   • How to build, test, and import into Power BI Desktop.  
+   • Embed a short GIF showing data-table toggle and chart-type switch.
+
+Return a downloadable zip (or repo link) plus the packaged `.pbiviz` file.
