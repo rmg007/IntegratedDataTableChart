@@ -44,6 +44,10 @@ args = "Final Test"
 task = "workflow.run"
 args = "Preview Server"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Build Package"
+
 [[workflows.workflow]]
 name = "Power BI Visual Development"
 author = "agent"
@@ -109,6 +113,14 @@ author = "agent"
 task = "shell.exec"
 args = "python3 -m http.server 5000"
 waitForPort = 5000
+
+[[workflows.workflow]]
+name = "Build Package"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npx tsc --build tsconfig.json && echo \"TypeScript build completed\""
 
 [[ports]]
 localPort = 5000

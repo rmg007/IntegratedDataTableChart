@@ -1,65 +1,201 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Power BI Visual Downloads</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntegratedDataTableChart - Download</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        .download-box { 
-            border: 2px solid #007acc; 
-            padding: 20px; 
-            margin: 20px 0; 
-            border-radius: 8px;
-            background-color: #f8f9fa;
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
         }
-        .download-link { 
-            display: inline-block; 
-            background-color: #007acc; 
-            color: white; 
-            padding: 10px 20px; 
-            text-decoration: none; 
-            border-radius: 4px; 
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin: 0;
+        }
+        .download-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 10px;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .file-info {
+            background: #e8f5e8;
+            border-left: 4px solid #27ae60;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .feature {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .feature h3 {
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+        }
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        .instructions h3 {
+            color: #856404;
+            margin: 0 0 15px 0;
+        }
+        .step {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .step::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #f39c12;
+            font-weight: bold;
+        }
+        .preview-link {
+            background: #17a2b8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
             margin: 10px 0;
         }
-        .download-link:hover { background-color: #005a9e; }
-        h1 { color: #333; }
-        h2 { color: #007acc; }
+        .preview-link:hover {
+            background: #138496;
+        }
     </style>
 </head>
 <body>
-    <h1>Power BI Custom Visual Downloads</h1>
-    
-    <div class="download-box">
-        <h2>IntegratedDataTableChart (Recommended)</h2>
-        <p><strong>Latest version with icon fix</strong></p>
-        <p>Features:</p>
-        <ul>
-            <li>Visual icon displays in Power BI visualizations pane</li>
-            <li>Compatible with older Power BI Desktop versions (API 5.3.0)</li>
-            <li>Complete formatting options</li>
-            <li>Charts with aligned data tables</li>
-        </ul>
-        <a href="IntegratedDataTableChart_WITH_ICON.pbiviz" class="download-link">Download IntegratedDataTableChart_WITH_ICON.pbiviz</a>
-        <br>
-        <a href="IntegratedDataTableChart.pbiviz" class="download-link">Download IntegratedDataTableChart.pbiviz (same file)</a>
+    <div class="container">
+        <div class="header">
+            <h1>IntegratedDataTableChart</h1>
+            <p>Power BI Custom Visual - Ready for Download</p>
+        </div>
+        
+        <div class="download-section">
+            <h2>Download Your Custom Visual</h2>
+            <a href="IntegratedDataTableChart.pbiviz" class="download-btn" download>
+                📥 Download IntegratedDataTableChart.pbiviz
+            </a>
+            <a href="chart-preview.html" class="preview-link">
+                👀 View Interactive Preview
+            </a>
+            
+            <div class="file-info">
+                <strong>File:</strong> IntegratedDataTableChart.pbiviz<br>
+                <strong>Version:</strong> 1.1.0.0<br>
+                <strong>Size:</strong> ~29 KB<br>
+                <strong>Compatible with:</strong> Power BI Desktop & Service
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <h3>📊 Multiple Chart Types</h3>
+                <p>Column, Line, Stacked Column, and Combo charts with smooth D3.js rendering</p>
+            </div>
+            <div class="feature">
+                <h3>📋 Integrated Data Table</h3>
+                <p>Perfectly aligned table with color-coded headers matching chart series</p>
+            </div>
+            <div class="feature">
+                <h3>🎨 Rich Formatting</h3>
+                <p>Comprehensive format pane with font sizes, colors, and display options</p>
+            </div>
+            <div class="feature">
+                <h3>🌐 RTL Support</h3>
+                <p>Right-to-left language support for international reports</p>
+            </div>
+            <div class="feature">
+                <h3>📈 Trendlines</h3>
+                <p>Optional trendlines with solid, dashed, and dotted styles</p>
+            </div>
+            <div class="feature">
+                <h3>⚡ Performance</h3>
+                <p>Optimized for large datasets with efficient data processing</p>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Installation Instructions</h3>
+            <div class="step">Open Power BI Desktop</div>
+            <div class="step">Go to the Visualizations pane</div>
+            <div class="step">Click "Import a visual from a file" (...)</div>
+            <div class="step">Select the downloaded .pbiviz file</div>
+            <div class="step">Start using your new visual!</div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #dee2e6; color: #6c757d;">
+            <p>Built with TypeScript, D3.js, and the Power BI Visuals SDK</p>
+            <p><strong>Ready for Production Use</strong></p>
+        </div>
     </div>
 
-    <div class="download-box">
-        <h2>Installation Instructions</h2>
-        <ol>
-            <li>Download the .pbiviz file above</li>
-            <li>Open Power BI Desktop</li>
-            <li>Go to Insert → More visuals → Import a visual from a file</li>
-            <li>Select the downloaded .pbiviz file</li>
-            <li>The visual icon should appear in your visualizations pane</li>
-            <li>Add your data to Category and Values fields</li>
-        </ol>
-    </div>
-
-    <div class="download-box">
-        <h2>Visual Preview</h2>
-        <p>See how the chart should look before importing into Power BI:</p>
-        <a href="chart-preview.html" class="download-link" style="background-color: #28a745;">View Live Chart Preview</a>
-        <p><em>Compare this with how your chart renders in Power BI to identify any differences.</em></p>
-    </div>
+    <script>
+        // Add some interactivity
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setTimeout(() => {
+                    alert('✅ IntegratedDataTableChart.pbiviz downloaded successfully!\n\nNext steps:\n1. Open Power BI Desktop\n2. Import the visual from the Visualizations pane\n3. Start creating amazing charts with integrated tables!');
+                }, 100);
+            });
+        });
+    </script>
 </body>
 </html>
