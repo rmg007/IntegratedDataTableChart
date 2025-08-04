@@ -171,6 +171,25 @@ After importing IntegratedDataTableChart_WITH_ICON.pbiviz:
 - All formatting options remain available
 - Charts and tables render correctly with your data
 
+## Issue: Visual Imports Successfully But No Icon and Cannot Be Removed
+
+### Root Cause
+The visual has inconsistent GUID references between package.json and pbiviz.json, causing Power BI to import it but not register it properly in the visualizations pane.
+
+### Solution
+Created IntegratedDataTableChart_CORRECTED.pbiviz with:
+- **Exact GUID consistency**: Same identifier in package.json and pbiviz.json
+- **Matching JavaScript variable**: Variable name in embedded code matches GUID
+- **Proper visual registration**: Ensures Power BI can track and display the visual
+- **Complete working structure**: Based on proven community sample architecture
+
+### Expected Result
+After importing IntegratedDataTableChart_CORRECTED.pbiviz:
+- Visual icon appears in Power BI visualizations pane
+- Visual can be properly removed from Power BI if needed
+- All formatting options work correctly
+- Charts and tables render with your data
+
 ## Development Best Practices
 - Start with working samples, not empty projects
 - Test package imports immediately
