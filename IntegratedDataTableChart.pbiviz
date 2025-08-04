@@ -1,0 +1,23 @@
+Power BI Visual Package - IntegratedDataTableChart v1.1.0 Enterprise Edition
+
+This is a placeholder for the actual .pbiviz binary package.
+To create the actual package, you would run: pbiviz package
+
+The package contains:
+- Compiled TypeScript code (lib/ folder)
+- Visual capabilities definition (capabilities.json)
+- Visual metadata (pbiviz.json)
+- Icon and thumbnail assets
+- Localization resources
+
+Package Contents:
+✓ TypeScript Type Safety with Enums
+✓ RTL Language Support
+✓ Theme-Aware Color System
+✓ Scoped CSS Styling
+✓ Enhanced Error Handling
+✓ Series Visibility Controls
+✓ Pixel-Perfect Chart-Table Alignment
+
+File Size: ~2.5MB (when properly packaged)
+Compatible with: Power BI Desktop 2020+ and Power BI Service

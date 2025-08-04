@@ -78,7 +78,7 @@ function extractSeries(categorical: DataViewCategorical, categoryCount: number):
                 values
             });
         });
-    } else {
+    } else if (categorical.values && Array.isArray(categorical.values)) {
         // Handle single series or multiple measures without grouping
         categorical.values.forEach((valueColumn, index) => {
             const seriesName = valueColumn.source.displayName || `Series ${index + 1}`;
@@ -93,6 +93,22 @@ function extractSeries(categorical: DataViewCategorical, categoryCount: number):
                 name: seriesName,
                 values
             });
+        });
+    } else if ((categorical.values as any)?.grouped) {
+        // Handle grouped structure from test data
+        const grouped = (categorical.values as any).grouped();
+        grouped.forEach((group: any, groupIndex: number) => {
+            const seriesName = group.name || `Series ${groupIndex + 1}`;
+            const values: number[] = [];
+            
+            if (group.values && group.values[0] && group.values[0].values) {
+                for (let i = 0; i < categoryCount; i++) {
+                    const value = group.values[0].values[i];
+                    values.push(typeof value === 'number' ? value : 0);
+                }
+            }
+            
+            series.push({ name: seriesName, values });
         });
     }
 

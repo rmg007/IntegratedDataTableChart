@@ -1,118 +1,26 @@
 {
-  "quarterly_data": {
-    "categories": ["Q1", "Q2", "Q3", "Q4"],
+  "name": "Building Permits Sample Data",
+  "description": "Sample data for IntegratedDataTableChart preview",
+  "data": {
+    "categories": ["Q1 2023", "Q2 2023", "Q3 2023", "Q4 2023"],
     "series": [
       {
-        "name": "2023",
-        "values": [659, 617, 521, 695]
+        "name": "Permits Issued",
+        "values": [659, 712, 634, 587],
+        "color": "#1f77b4"
       },
       {
-        "name": "2024", 
-        "values": [688, 583, 575, 740]
-      },
-      {
-        "name": "2025",
-        "values": [688, 545, 531, 520]
+        "name": "Permits Approved", 
+        "values": [623, 678, 601, 559],
+        "color": "#ff7f0e"
       }
     ]
   },
-  "yearly_permits": {
-    "categories": ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
-    "series": [
-      {
-        "name": "Unique Permits",
-        "values": [2825, 2554, 2494, 2252, 2227, 2567, 2492, 2586, 2311]
-      }
-    ]
-  },
-  "valuation_ranges": {
-    "categories": ["0-10K", "10K-100K", "100K-1M", "1M-10M", ">10M"],
-    "series": [
-      {
-        "name": "2017",
-        "values": [1009, 1457, 332, 22, 5]
-      },
-      {
-        "name": "2018", 
-        "values": [736, 1488, 314, 14, 2]
-      },
-      {
-        "name": "2019",
-        "values": [724, 1411, 331, 24, 4]
-      },
-      {
-        "name": "2020",
-        "values": [623, 1262, 337, 22, 8]
-      },
-      {
-        "name": "2021",
-        "values": [526, 1300, 365, 31, 5]
-      },
-      {
-        "name": "2022",
-        "values": [529, 1598, 406, 19, 15]
-      },
-      {
-        "name": "2023",
-        "values": [524, 1536, 406, 20, 6]
-      },
-      {
-        "name": "2024",
-        "values": [536, 1645, 384, 16, 5]
-      },
-      {
-        "name": "2025",
-        "values": [478, 1517, 295, 17, 4]
-      }
-    ]
-  },
-  "weekday_percentages": {
-    "categories": ["Mon", "Tue", "Wed", "Thu", "Fri"],
-    "series": [
-      {
-        "name": "2016",
-        "values": [0.19, 0.21, 0.22, 0.22, 0.16]
-      },
-      {
-        "name": "2017",
-        "values": [0.18, 0.22, 0.23, 0.21, 0.16]
-      },
-      {
-        "name": "2018",
-        "values": [0.19, 0.23, 0.23, 0.21, 0.14]
-      },
-      {
-        "name": "2019",
-        "values": [0.20, 0.21, 0.22, 0.22, 0.15]
-      },
-      {
-        "name": "2020",
-        "values": [0.20, 0.23, 0.21, 0.19, 0.17]
-      },
-      {
-        "name": "2021",
-        "values": [0.19, 0.22, 0.22, 0.22, 0.16]
-      },
-      {
-        "name": "2022",
-        "values": [0.18, 0.25, 0.21, 0.22, 0.13]
-      },
-      {
-        "name": "2023",
-        "values": [0.21, 0.22, 0.21, 0.21, 0.15]
-      },
-      {
-        "name": "2024",
-        "values": [0.20, 0.23, 0.21, 0.20, 0.16]
-      },
-      {
-        "name": "2025",
-        "values": [0.21, 0.23, 0.20, 0.20, 0.16]
-      },
-      {
-        "name": "2026",
-        "values": [0.22, 0.31, 0.20, 0.17, 0.10]
-      }
-    ]
+  "settings": {
+    "chartType": "column",
+    "showDataTable": true,
+    "showDataLabels": true,
+    "formatType": "number",
+    "decimalPlaces": 0
   }
 }

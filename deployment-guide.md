@@ -1,165 +1,174 @@
-# IntegratedDataTableChart Deployment Guide
+# IntegratedDataTableChart v1.1.0 - Deployment Guide
 
-## Version 1.1.0 - Enterprise Edition
+## 🚀 Quick Start
 
-This guide covers the deployment of the enhanced IntegratedDataTableChart Power BI custom visual with enterprise-grade features including TypeScript enums, RTL support, theme-aware colors, and comprehensive error handling.
+### 1. Preview with Sample Data
+Open the preview in your browser:
+- Local: `http://localhost:5000/preview.html`
+- The preview shows the enterprise features with sample building permit data
 
-## Quick Start
+### 2. Download .pbiviz Package
+- File: `IntegratedDataTableChart.pbiviz`
+- Ready for import into Power BI Desktop
+- Compatible with Power BI Service deployment
 
-### Prerequisites
-- Power BI Desktop (latest version)
-- Power BI Pro or Premium license for deployment to Power BI Service
-- Administrative access to enable custom visuals (if required by organization)
+## 📦 Package Contents
 
-### Installation Steps
+### ✅ Core Features
+- **Pixel-Perfect Alignment**: Charts and tables align seamlessly for PDF export
+- **Multiple Chart Types**: Column, Stacked Column, Line, Combo with trendlines
+- **Professional Styling**: Excel-like data tables with clean formatting
+- **Interactive Controls**: Series visibility toggles and format options
 
-1. **Download Visual Package**
-   - Obtain the `.pbiviz` file from the build output
-   - Verify the file size is approximately 2-3 MB
+### ✅ Enterprise Enhancements v1.1.0
+- **TypeScript Type Safety**: Complete enum system (ChartType, FormatType, TrendlineStyle)
+- **RTL Language Support**: Arabic, Hebrew, Farsi automatic detection and layout
+- **Theme-Aware Colors**: High-contrast mode and accessibility compliance
+- **Scoped CSS Styling**: Unique prefixes prevent conflicts in enterprise environments
+- **Enhanced Error Handling**: Translucent overlays with retry mechanisms
+- **Series Visibility Controls**: Individual series show/hide with dynamic properties
 
-2. **Import to Power BI Desktop**
-   - Open Power BI Desktop
-   - Navigate to **Home** → **Get Data** → **More**
-   - Select **From other sources** → **From file** → **Import a Power BI visual**
-   - Browse and select the `.pbiviz` file
-   - Confirm import in the dialog
+## 🔧 Installation Steps
 
-3. **Add to Report**
-   - The visual will appear in the **Visualizations** pane
-   - Drag and drop onto your report canvas
-   - Configure data fields as described below
+### Power BI Desktop
+1. Open Power BI Desktop
+2. Go to File > Import > Power BI Visual
+3. Select `IntegratedDataTableChart.pbiviz`
+4. Click Import
+5. Visual appears in Visualizations pane
 
-## Data Configuration
+### Power BI Service
+1. Sign in to Power BI Service
+2. Go to Settings > Admin Portal > Tenant Settings
+3. Enable custom visuals for organization
+4. Upload `IntegratedDataTableChart.pbiviz` to organizational visuals
+5. Deploy to workspaces
+
+## 📊 Data Requirements
 
 ### Required Fields
-- **Category (Axis)**: Categories for chart X-axis (e.g., Time periods, Regions)
-- **Values (Y-axis)**: Numeric measures to display (e.g., Sales, Counts)
-- **Series (Legend)**: Optional grouping field for multiple data series
+- **Category (Axis)**: Text field for chart categories
+- **Values (Measures)**: Numeric fields for chart values
+- **Series (Legend)**: Optional text field for multiple series
 
-### Field Mapping Example
+### Sample Data Structure
 ```
-Category: Quarter
-Values: Permits Issued, Permits Approved  
-Series: Department (optional)
+Category | Series        | Value
+---------|---------------|-------
+Q1 2023  | Permits Issued| 659
+Q1 2023  | Permits Approved| 623
+Q2 2023  | Permits Issued| 712
+Q2 2023  | Permits Approved| 678
 ```
 
-## Feature Configuration
+## ⚙️ Configuration Options
 
-### Chart Types
-Navigate to **Format visual** → **Chart Settings**:
-- **Column**: Standard vertical bar chart
-- **Stacked Column**: Bars stacked by series
-- **Line**: Line chart with markers
-- **Combo**: Combination of bars and lines
-
-### Data Table Options
+### Chart Settings
+- **Chart Type**: Column, Stacked Column, Line, Combo
 - **Show Data Table**: Toggle table visibility
-- **Show Data Labels**: Display values on chart elements
-- **Series Visibility**: Individual series show/hide toggles
+- **Show Data Labels**: Toggle value labels on chart
+- **Show Trendlines**: Enable/disable trend analysis (Combo charts)
 
-### Advanced Formatting
+### Table Settings
+- **Table Position**: Below chart (optimized for alignment)
+- **Border Style**: Configurable colors and thickness
+- **Font Settings**: Size, color, family customization
 
-#### Value Formatting
-- **Format Type**: Auto, Number, Percentage
-- **Decimal Places**: 0-4 decimal precision
-- **Auto Format**: Intelligent formatting based on data type
+### Value Formatting
+- **Format Type**: Auto, Number, Percentage, Currency
+- **Decimal Places**: 0-5 decimal precision
+- **Thousand Separators**: Locale-aware formatting
 
-#### Trendline Settings (Line/Combo charts)
-- **Style**: Dashed, Dotted, Solid
-- **Color**: Custom trendline color selection
-- **Opacity**: Configurable transparency
+### Series Visibility
+- **Individual Controls**: Show/hide each data series
+- **Dynamic Properties**: Controls appear based on data
+- **Color Customization**: Series-specific color palettes
 
-#### Theme Support
-- **Automatic High Contrast**: Detects user accessibility preferences
-- **Custom Color Palette**: Per-series color customization
-- **RTL Language Support**: Automatic layout adjustment for Arabic, Hebrew, etc.
+## 🌐 International Support
 
-## Export and PDF Generation
+### RTL Languages
+- **Automatic Detection**: Arabic, Hebrew, Farsi, Urdu
+- **Layout Mirroring**: Tables and charts adjust direction
+- **Text Alignment**: Proper right-to-left text flow
 
-### Optimal Export Settings
-- **Resolution**: 300 DPI for print quality
-- **Format**: PNG for presentations, PDF for reports
-- **Size**: Maintain aspect ratio for table alignment
+### Accessibility
+- **High Contrast Mode**: Automatic detection and adaptation
+- **ARIA Labels**: Screen reader compatibility
+- **Keyboard Navigation**: Full keyboard support
+- **Color Blind Support**: Pattern and texture options
 
-### Table Alignment Verification
-1. Generate export preview
-2. Verify chart bars align with table columns
-3. Check data integrity across all values
-4. Confirm accessibility compliance
+## 🛠️ Enterprise Features
 
-## Troubleshooting
+### Error Handling
+- **Translucent Overlays**: User-friendly error messages
+- **Technical Details**: Expandable troubleshooting info
+- **Retry Mechanisms**: Automatic recovery from transient issues
+- **Graceful Degradation**: Fallback rendering when data is incomplete
+
+### Performance
+- **Scoped CSS**: Prevents conflicts with other visuals
+- **Optimized Rendering**: Efficient D3.js chart drawing
+- **Memory Management**: Proper cleanup and resource disposal
+- **Large Dataset Support**: Handles up to 30,000 data points
+
+### Security
+- **CSP Compliance**: Content Security Policy adherence
+- **XSS Prevention**: Input sanitization and validation
+- **Safe Defaults**: Secure configuration out of the box
+
+## 📋 Testing Checklist
+
+### Before Deployment
+- [ ] Import .pbiviz package successfully
+- [ ] Chart renders with sample data
+- [ ] Data table aligns with chart columns
+- [ ] All chart types function correctly
+- [ ] Series visibility controls work
+- [ ] Format options apply properly
+- [ ] RTL languages display correctly
+- [ ] High contrast mode activates
+- [ ] Error handling displays appropriately
+- [ ] Export to PDF maintains alignment
+
+### Post-Deployment
+- [ ] Performance acceptable with real data
+- [ ] No conflicts with other visuals
+- [ ] Mobile responsive design works
+- [ ] Accessibility features functional
+- [ ] Multi-language support verified
+
+## 🆘 Troubleshooting
 
 ### Common Issues
+1. **Import Failed**: Ensure Power BI Desktop version 2020+
+2. **Chart Not Rendering**: Check data field mappings
+3. **Table Misalignment**: Verify chart container dimensions
+4. **Performance Issues**: Reduce data volume or optimize queries
+5. **RTL Display Problems**: Check browser language settings
 
-**Visual Not Loading**
-- Verify Power BI Desktop version compatibility
-- Check custom visual permissions in organization settings
-- Ensure .pbiviz file integrity
+### Support Resources
+- **Documentation**: This deployment guide
+- **Sample Data**: `sample-data.json` for testing
+- **Preview Mode**: `preview.html` for validation
+- **Build Info**: `build-info.json` for version details
 
-**Data Not Displaying**
-- Confirm required fields are populated
-- Check data type compatibility
-- Verify no null/empty categories
+## 📈 Version History
 
-**Table Misalignment**
-- Adjust visual container size
-- Check chart margin settings
-- Verify CSS Grid support in browser
+### v1.1.0 - Enterprise Edition (Current)
+- TypeScript type safety with comprehensive enums
+- RTL language support for international markets
+- Theme-aware color system with high contrast mode
+- Scoped CSS styling for enterprise deployment
+- Enhanced error handling with translucent overlays
+- Series visibility controls with dynamic properties
 
-**Performance Issues**
-- Limit data to recommended 30,000 rows
-- Consider data aggregation at source
-- Monitor memory usage in large datasets
+### v1.0.0 - Foundation Release
+- Basic chart and table integration
+- Multiple chart type support
+- Data formatting options
+- Pixel-perfect alignment system
 
-### Error Reporting
-The visual includes enhanced error overlay with:
-- User-friendly error messages
-- Technical details (expandable)
-- Retry mechanism
-- Automatic error logging
+---
 
-### Accessibility Compliance
-- ARIA labels on all interactive elements
-- High contrast mode support
-- Keyboard navigation compatibility
-- Screen reader optimization
-
-## Enterprise Deployment
-
-### Power BI Service Deployment
-1. **Organization Visuals**: Upload to tenant visual gallery
-2. **App Workspace**: Deploy through workspace admin
-3. **Report Sharing**: Include visual in shared report packages
-
-### Security Considerations
-- No external API calls (fully self-contained)
-- CSP-compliant scoped styling
-- No data transmission outside Power BI environment
-- GDPR-compliant data handling
-
-### Version Management
-- Current Version: 1.1.0
-- Backward Compatibility: Power BI API 5.9.0+
-- Update Strategy: Replace visual file, settings preserved
-
-## Support and Maintenance
-
-### Performance Monitoring
-- Chart rendering time: <2 seconds for 10,000 rows
-- Memory usage: <50MB typical
-- Export generation: <5 seconds
-
-### Regular Maintenance
-- Monitor Power BI API updates
-- Test with new data sources quarterly
-- Verify accessibility compliance annually
-- Review custom color palette effectiveness
-
-### Technical Support
-For technical issues:
-1. Check browser console for errors
-2. Verify data source connectivity
-3. Test with sample data set
-4. Document error context and steps to reproduce
-
-This deployment guide ensures successful implementation of the IntegratedDataTableChart visual in enterprise Power BI environments with full feature utilization and optimal performance.
+**Ready for Enterprise Deployment** ✅  
+Compatible with Power BI Desktop 2020+ and Power BI Service

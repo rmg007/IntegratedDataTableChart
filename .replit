@@ -1,4 +1,4 @@
-modules = ["nodejs-20"]
+modules = ["nodejs-20", "python-3.11"]
 
 [nix]
 channel = "stable-25_05"
@@ -39,6 +39,10 @@ args = "Package Visual"
 [[workflows.workflow.tasks]]
 task = "workflow.run"
 args = "Final Test"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Preview Server"
 
 [[workflows.workflow]]
 name = "Power BI Visual Development"
@@ -96,3 +100,16 @@ author = "agent"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "npx jest test/capabilities.test.ts --passWithNoTests"
+
+[[workflows.workflow]]
+name = "Preview Server"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python3 -m http.server 5000"
+waitForPort = 5000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
