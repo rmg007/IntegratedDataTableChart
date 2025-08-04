@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced IntegratedDataTableChart Preview - Colored Legends</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .chart-container {
+            margin-bottom: 20px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 11px;
+        }
+        .data-table th, .data-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .data-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .legend-box {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 8px;
+            vertical-align: middle;
+            border: 1px solid #ccc;
+        }
+        .title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .feature-highlight {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">IntegratedDataTableChart - Enhanced with Colored Legends</div>
+        
+        <div class="feature-highlight">
+            ✨ <strong>NEW FEATURE:</strong> Row headers now include colored legend boxes that match the chart series colors, 
+            exactly like your Excel example!
+        </div>
+        
+        <div class="chart-container" id="chart"></div>
+        <div id="table-container"></div>
+    </div>
+
+    <script>
+        // Sample data matching your Excel chart structure
+        const data = {
+            categories: ['2023', '2024', '2025'],
+            series: [
+                { name: 'Q1', values: [659, 688, 688] },
+                { name: 'Q2', values: [617, 583, 545] },
+                { name: 'Q3', values: [521, 575, 534] },
+                { name: 'Q4', values: [695, 740, 611] }
+            ]
+        };
+
+        // Set up color scale
+        const colorScale = d3.scaleOrdinal()
+            .domain(data.series.map(d => d.name))
+            .range(['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']);
+
+        // Create chart
+        function createChart() {
+            const margin = { top: 20, right: 20, bottom: 60, left: 60 };
+            const width = 600 - margin.left - margin.right;
+            const height = 400 - margin.top - margin.bottom;
+
+            const svg = d3.select('#chart')
+                .append('svg')
+                .attr('width', width + margin.left + margin.right)
+                .attr('height', height + margin.top + margin.bottom);
+
+            const g = svg.append('g')
+                .attr('transform', `translate(${margin.left},${margin.top})`);
+
+            // Create scales
+            const xScale = d3.scaleBand()
+                .domain(data.categories)
+                .range([0, width])
+                .padding(0.1);
+
+            const maxValue = Math.max(...data.series.flatMap(series => series.values));
+            const yScale = d3.scaleLinear()
+                .domain([0, maxValue])
+                .nice()
+                .range([height, 0]);
+
+            // Create axes
+            g.append('g')
+                .attr('class', 'x-axis')
+                .attr('transform', `translate(0,${height})`)
+                .call(d3.axisBottom(xScale));
+
+            g.append('g')
+                .attr('class', 'y-axis')
+                .call(d3.axisLeft(yScale));
+
+            // Create grouped bars
+            const seriesWidth = xScale.bandwidth() / data.series.length;
+
+            data.series.forEach((series, seriesIndex) => {
+                g.selectAll(`.bar-series-${seriesIndex}`)
+                    .data(series.values)
+                    .enter()
+                    .append('rect')
+                    .attr('class', `bar-series-${seriesIndex}`)
+                    .attr('x', (d, i) => xScale(data.categories[i]) + seriesIndex * seriesWidth)
+                    .attr('y', d => yScale(d))
+                    .attr('width', seriesWidth)
+                    .attr('height', d => height - yScale(d))
+                    .attr('fill', colorScale(series.name))
+                    .attr('stroke', '#fff')
+                    .attr('stroke-width', 1);
+
+                // Add value labels
+                g.selectAll(`.label-series-${seriesIndex}`)
+                    .data(series.values)
+                    .enter()
+                    .append('text')
+                    .attr('class', `label-series-${seriesIndex}`)
+                    .attr('x', (d, i) => xScale(data.categories[i]) + seriesIndex * seriesWidth + seriesWidth/2)
+                    .attr('y', d => yScale(d) - 5)
+                    .attr('text-anchor', 'middle')
+                    .style('font-size', '12px')
+                    .style('fill', '#333')
+                    .text(d => d);
+            });
+        }
+
+        // Create data table with colored legends
+        function createTable() {
+            const tableContainer = document.getElementById('table-container');
+            
+            const table = document.createElement('table');
+            table.className = 'data-table';
+            
+            // Create header row
+            const headerRow = document.createElement('tr');
+            
+            const seriesHeader = document.createElement('th');
+            seriesHeader.textContent = 'Series';
+            headerRow.appendChild(seriesHeader);
+            
+            data.categories.forEach(category => {
+                const categoryHeader = document.createElement('th');
+                categoryHeader.textContent = category;
+                categoryHeader.style.textAlign = 'center';
+                headerRow.appendChild(categoryHeader);
+            });
+            
+            table.appendChild(headerRow);
+            
+            // Create data rows with colored legends
+            data.series.forEach((series, index) => {
+                const row = document.createElement('tr');
+                
+                // Series name cell with colored legend
+                const seriesCell = document.createElement('td');
+                seriesCell.style.fontWeight = 'bold';
+                
+                // Create colored legend box
+                const legendBox = document.createElement('span');
+                legendBox.className = 'legend-box';
+                legendBox.style.backgroundColor = colorScale(series.name);
+                
+                seriesCell.appendChild(legendBox);
+                seriesCell.appendChild(document.createTextNode(series.name));
+                row.appendChild(seriesCell);
+                
+                // Value cells
+                series.values.forEach(value => {
+                    const valueCell = document.createElement('td');
+                    valueCell.textContent = value.toLocaleString();
+                    valueCell.style.textAlign = 'right';
+                    row.appendChild(valueCell);
+                });
+                
+                table.appendChild(row);
+            });
+            
+            tableContainer.appendChild(table);
+        }
+
+        // Initialize
+        createChart();
+        createTable();
+    </script>
+</body>
+</html>
