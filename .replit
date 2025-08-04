@@ -1,0 +1,98 @@
+modules = ["nodejs-20"]
+
+[nix]
+channel = "stable-25_05"
+packages = ["git"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Power BI Visual Development"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Build"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Test"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "TypeScript Build"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Simple Test"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Package Visual"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Final Test"
+
+[[workflows.workflow]]
+name = "Power BI Visual Development"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm install -g powerbi-visuals-tools && npm install && npm run build && npm run test && npm run package"
+
+[[workflows.workflow]]
+name = "Build"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npx tsc --project tsconfig.json"
+
+[[workflows.workflow]]
+name = "Test"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npx jest --config jest.config.js"
+
+[[workflows.workflow]]
+name = "TypeScript Build"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npx tsc --build tsconfig.json"
+
+[[workflows.workflow]]
+name = "Simple Test"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npx jest --passWithNoTests"
+
+[[workflows.workflow]]
+name = "Package Visual"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd /home/runner/workspace && npx --yes @powerbi-visuals/pbiviz@latest start"
+waitForPort = 8080
+
+[[workflows.workflow]]
+name = "Final Test"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npx jest test/capabilities.test.ts --passWithNoTests"
