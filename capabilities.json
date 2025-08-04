@@ -1,0 +1,75 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Category",
+            "name": "category",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Values",
+            "name": "values",
+            "kind": "Measure"
+        }
+    ],
+    "dataViewMappings": [
+        {
+            "categorical": {
+                "categories": {
+                    "for": {
+                        "in": "category"
+                    },
+                    "dataReductionAlgorithm": {
+                        "top": {
+                            "count": 30000
+                        }
+                    }
+                },
+                "values": {
+                    "select": [
+                        {
+                            "bind": {
+                                "to": "values"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "objects": {
+        "general": {
+            "displayName": "General",
+            "properties": {
+                "chartType": {
+                    "displayName": "Chart Type",
+                    "type": {
+                        "enumeration": [
+                            {
+                                "displayName": "Column Chart",
+                                "value": "column"
+                            },
+                            {
+                                "displayName": "Line Chart", 
+                                "value": "line"
+                            },
+                            {
+                                "displayName": "Stacked Column",
+                                "value": "stackedColumn"
+                            },
+                            {
+                                "displayName": "Combo Chart",
+                                "value": "combo"
+                            }
+                        ]
+                    }
+                },
+                "showDataTable": {
+                    "displayName": "Show Data Table",
+                    "type": {
+                        "bool": true
+                    }
+                }
+            }
+        }
+    }
+}
