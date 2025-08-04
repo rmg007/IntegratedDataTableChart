@@ -1,4 +1,11 @@
 {
+  "privileges": [
+    {
+      "name": "WebAccess",
+      "essential": false,
+      "parameters": []
+    }
+  ],
   "dataRoles": [
     {
       "displayName": "Category (Axis)",
