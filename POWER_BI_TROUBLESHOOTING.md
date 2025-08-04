@@ -61,6 +61,43 @@ Use complete visual code from working samples that handle:
 - Values: Annual permit counts per category
 - Result: Charts and tables render correctly with authentic permit data
 
+## Issue: No Charts Display Despite Having Data
+
+### Root Cause
+Data structure doesn't match Power BI's expected format. Visual needs categorical data with proper series grouping.
+
+### Common Problem: Wide vs Tall Data Format
+**Problem data** (wide format):
+```
+FiscalYear | Q1  | Q2  | Q3  | Q4
+2017       | 766 | 670 | 649 | 740
+```
+
+**Required data** (tall format):
+```
+FiscalYear | Quarter | Value
+2017       | Q1      | 766
+2017       | Q2      | 670
+```
+
+### Solution Steps
+1. **Transform in Power Query Editor**:
+   - Select Q1, Q2, Q3, Q4 columns
+   - Use "Unpivot Columns" 
+   - Rename "Attribute" to "Quarter"
+   - Rename "Value" to "Value"
+
+2. **Set up visual fields**:
+   - **Category (Axis)**: FiscalYear
+   - **Series (Legend)**: Quarter
+   - **Values**: Value
+
+### Data Structure Requirements
+- **Category field**: Groups data on X-axis (years, categories, etc.)
+- **Series field**: Creates multiple bars/lines (quarters, product types, etc.)
+- **Values field**: Numeric measures to display
+- **Null handling**: Visual converts null values to 0 automatically
+
 ## Development Best Practices
 - Start with working samples, not empty projects
 - Test package imports immediately
