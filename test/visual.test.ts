@@ -135,6 +135,7 @@ describe('IntegratedDataTableChart', () => {
         test('should parse settings from data view', () => {
             const mockDataView: powerbi.DataView = {
                 metadata: {
+                    columns: [],
                     objects: {
                         chartSettings: {
                             chartType: 'stackedColumn',
@@ -197,6 +198,7 @@ describe('IntegratedDataTableChart', () => {
         test('should hide table when showDataTable is false', () => {
             const sampleDataView: powerbi.DataView = {
                 metadata: {
+                    columns: [],
                     objects: {
                         chartSettings: {
                             showDataTable: false
@@ -296,6 +298,7 @@ describe('IntegratedDataTableChart', () => {
         test('should handle percentage format correctly', () => {
             const percentDataView: powerbi.DataView = {
                 metadata: {
+                    columns: [],
                     objects: {
                         valueFormat: {
                             formatType: 'percent',
@@ -341,6 +344,7 @@ describe('IntegratedDataTableChart', () => {
         test('should include proper ARIA labels', () => {
             const updateOptions: powerbi.extensibility.visual.VisualUpdateOptions = {
                 dataViews: [{
+                    metadata: { columns: [] },
                     categorical: {
                         categories: [{
                             source: { displayName: 'Category' },

@@ -1,5 +1,5 @@
 // Simple test to validate capabilities.json structure
-import * as capabilities from '../capabilities.json';
+const capabilities = require('../capabilities.json');
 
 describe('Capabilities Validation', () => {
     test('should define correct data roles', () => {

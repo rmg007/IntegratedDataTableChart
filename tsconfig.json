@@ -13,7 +13,8 @@
     "rootDir": "./src",
     "sourceMap": true,
     "experimentalDecorators": true,
-    "types": ["powerbi-visuals-api", "d3", "jest"]
+    "resolveJsonModule": true,
+    "types": ["powerbi-visuals-api", "d3", "jest", "node"]
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "lib", "test"]

@@ -17,7 +17,7 @@ import { ChartType, FormatType, Constants } from "./enums";
 import { RTLSupport } from "./rtl-support";
 import { ErrorHandler } from "./error-handler";
 
-import "../styles/visual.less";
+// import "../styles/visual.less"; // Styles are injected programmatically
 
 export class IntegratedDataTableChart implements IVisual {
     private target!: HTMLElement;
